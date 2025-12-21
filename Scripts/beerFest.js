@@ -117,9 +117,11 @@ function matchesQuery(beer, q) {
 	if (!q) return true;
 
 	const tags = Array.isArray(beer.tags) ? beer.tags.join(" ") : "";
-	const hay = `${beer.brewery} ${beer.description} ${beer.year} ${beer.season} ${tags}`;
+	const hay = `${beer.name} ${beer.brewery} ${beer.style} ${beer.description} ${beer.year} ${beer.season} ${beer.abv ?? ""} ${tags}`;
+
 	return normalize(hay).includes(normalize(q));
 }
+
 
 function getSelectedYear() {
 	const v = el.year.value;
