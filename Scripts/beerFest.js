@@ -215,6 +215,7 @@ function render(list) {
 
 		node.querySelector(".beer-name").textContent = beer.name;
 		node.querySelector(".brewery").textContent = beer.brewery;
+		node.querySelector(".style").textContent = beer.style;	
 		node.querySelector(".meta").textContent = `${beer.year} • ${beer.season}`;
 		node.querySelector(".desc").textContent = beer.description;
 		const abvText = (beer.abv == null || Number.isNaN(beer.abv)) ? "ABV: —" : `ABV: ${beer.abv.toFixed(1)}%`;
@@ -419,6 +420,7 @@ function main() {
 		id: String(b.id ?? "").trim(),
 		name: b.name ?? "Unnamed Beer",
 		brewery: b.brewery ?? "Unknown Brewery",
+		style: b.style ?? "Unknown Style",
 		description: b.description ?? "",
 		year: Number(b.year),
 		season: b.season ?? "Unknown",
