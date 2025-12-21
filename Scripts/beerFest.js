@@ -215,7 +215,7 @@ function render(list) {
 
 		node.querySelector(".beer-name").textContent = beer.name;
 		node.querySelector(".brewery").textContent = beer.brewery;
-		node.querySelector(".style").textContent = beer.style;	
+		node.querySelector(".style").textContent = beer.style;
 		node.querySelector(".meta").textContent = `${beer.year} • ${beer.season}`;
 		node.querySelector(".desc").textContent = beer.description;
 		const abvText = (beer.abv == null || Number.isNaN(beer.abv)) ? "ABV: —" : `ABV: ${beer.abv.toFixed(1)}%`;
@@ -240,8 +240,9 @@ function render(list) {
 		const isFav = !!profile.favorites[beer.id];
 		const isDrank = !!profile.drank[beer.id];
 
-		btnFav.textContent = isFav ? "★" : "☆";
+		btnFav.innerHTML = isFav ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
 		btnFav.classList.toggle("on", isFav);
+
 		chkDrank.checked = isDrank;
 
 		btnFav.addEventListener("click", () => {
