@@ -311,12 +311,24 @@ async function doSaveWithKey(key) {
 
 async function doSyncWithKey(key) {
 	const loaded = await loadProfileFromBlobs(key);
+
 	profile = {
 		v: 1,
-		favorites: loaded.favorites ?? {},
-		drank: loaded.drank ?? {},
+		favorites: normalizeBoolMapKeys(loaded.favorites),
+		drank: normalizeBoolMapKeys(loaded.drank),
 		updatedAt: loaded.updatedAt ?? null,
 	};
+}
+
+function normalizeBoolMapKeys(obj) {
+	const out = {};
+	if (!obj || typeof obj !== "object") return out;
+
+	for (const [k, v] of Object.entries(obj)) {
+		const key = String(k ?? "").trim();
+		if (key && v === true) out[key] = true;
+	}
+	return out;
 }
 
 function wireEvents() {
@@ -399,14 +411,15 @@ function main() {
 	wireEvents();
 
 	const data = Array.isArray(window.BEERS) ? window.BEERS : [];
+
 	beers = data.map(b => ({
-		id: b.id,
+		id: String(b.id ?? "").trim(),
 		brewery: b.brewery ?? "Unknown Brewery",
 		description: b.description ?? "",
 		year: Number(b.year),
 		season: b.season ?? "Unknown",
 		tags: Array.isArray(b.tags) ? b.tags : [],
-	}));
+	})).filter(b => b.id); // drop any invalid rows
 
 	populateFilters();
 	setActiveProfileKey(profileKey);
