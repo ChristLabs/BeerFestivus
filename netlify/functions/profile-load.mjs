@@ -34,13 +34,11 @@ export default async (request) => {
 		const store = getStore("beerfest");
 		const blobKey = `profiles/${key.toLowerCase()}.json`;
 
-		let data = null;
-		try {
-			data = await store.getJSON(blobKey);
-		} catch (e) {
-			// if missing/not readable, treat as not found
-			data = null;
-		}
+		// IMPORTANT: strong consistency avoids "saved but not found" right after writes.
+		const data = await store.get(blobKey, {
+			type: "json",
+			consistency: "strong",
+		});
 
 		if (!data) {
 			return json(200, {
