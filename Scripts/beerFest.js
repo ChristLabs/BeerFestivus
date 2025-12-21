@@ -213,6 +213,7 @@ function render(list) {
 	for (const beer of list) {
 		const node = el.tpl.content.cloneNode(true);
 
+		node.querySelector(".beer-name").textContent = beer.name;
 		node.querySelector(".brewery").textContent = beer.brewery;
 		node.querySelector(".meta").textContent = `${beer.year} • ${beer.season}`;
 		node.querySelector(".desc").textContent = beer.description;
@@ -416,6 +417,7 @@ function main() {
 
 	beers = data.map(b => ({
 		id: String(b.id ?? "").trim(),
+		name: b.name ?? "Unnamed Beer",
 		brewery: b.brewery ?? "Unknown Brewery",
 		description: b.description ?? "",
 		year: Number(b.year),
