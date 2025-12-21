@@ -2,7 +2,7 @@
 // Local-friendly: no fetch needed, just a global variable.
 window.BEERS = [
     {
-      "id": "anacortes-brewery__broadsword",
+      "id": "anacortes-brewery_winter-2025_broadsword",
       "brewery": "Anacortes Brewery",
       "name": "Broadsword",
       "abv": 8.3,
@@ -13,7 +13,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "anacortes-brewery__klosterbier",
+      "id": "anacortes-brewery_winter-2025_klosterbier",
       "brewery": "Anacortes Brewery",
       "name": "Klosterbier",
       "abv": 5.3,
@@ -24,7 +24,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "anacortes-brewery__noel",
+      "id": "anacortes-brewery_winter-2025_noel",
       "brewery": "Anacortes Brewery",
       "name": "Noel",
       "abv": 7.0,
@@ -35,7 +35,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "anacortes-brewery__rcmp",
+      "id": "anacortes-brewery_winter-2025_rcmp",
       "brewery": "Anacortes Brewery",
       "name": "RCMP",
       "abv": 6.8,
@@ -46,7 +46,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "aslan-brewing__chai-milk-stout",
+      "id": "aslan-brewing_winter-2025_chai-milk-stout",
       "brewery": "ASLAN BREWING",
       "name": "Chai Milk Stout",
       "abv": 4.8,
@@ -57,7 +57,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "aslan-brewing__dunkel-german-style-dark-lager",
+      "id": "aslan-brewing_winter-2025_dunkel-german-style-dark-lager",
       "brewery": "ASLAN BREWING",
       "name": "Dunkel (German Style dark lager)",
       "abv": 5.2,
@@ -68,7 +68,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "bale-breaker-brewing-company__high-camp",
+      "id": "bale-breaker-brewing-company_winter-2025_high-camp",
       "brewery": "Bale Breaker Brewing Company",
       "name": "High Camp",
       "abv": 7.3,
@@ -79,7 +79,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "bale-breaker-brewing-company__midnight-snack",
+      "id": "bale-breaker-brewing-company_winter-2025_midnight-snack",
       "brewery": "Bale Breaker Brewing Company",
       "name": "Midnight Snack",
       "abv": 6.0,
@@ -90,7 +90,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "burke-gilman-brewing-company__archangelsk",
+      "id": "burke-gilman-brewing-company_winter-2025_archangelsk",
       "brewery": "Burke-Gilman Brewing Company",
       "name": "Archangelsk",
       "abv": 15.0,
@@ -101,7 +101,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "burke-gilman-brewing-company__under-every-deep-a-lower-deep-opens",
+      "id": "burke-gilman-brewing-company_winter-2025_under-every-deep-a-lower-deep-opens",
       "brewery": "Burke-Gilman Brewing Company",
       "name": "Under Every Deep, A Lower Deep Opens",
       "abv": 12.4,
@@ -112,7 +112,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "burke-gilman-brewing-company__castlewood-bourbon",
+      "id": "burke-gilman-brewing-company_winter-2025_castlewood-bourbon",
       "brewery": "Burke-Gilman Brewing Company",
       "name": "Castlewood (Bourbon)",
       "abv": 10.8,
@@ -123,7 +123,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "distant-west__uisce-gealach",
+      "id": "distant-west_winter-2025_uisce-gealach",
       "brewery": "Distant West",
       "name": "Uisce Gealach",
       "abv": 7.5,
@@ -134,7 +134,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "distant-west__name-tbd-something-about-anniversary-and-possibly-retrievers",
+      "id": "distant-west_winter-2025_name-tbd-something-about-anniversary-and-possibly-retrievers",
       "brewery": "Distant West",
       "name": "Name TBD (something about anniversary and possibly retrievers)",
       "abv": 7.0,
@@ -145,7 +145,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "dru-bru__bru-ski-patrol",
+      "id": "dru-bru_winter-2025_bru-ski-patrol",
       "brewery": "Dru Bru",
       "name": "Bru Ski Patrol",
       "abv": 4.8,
@@ -156,7 +156,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "dru-bru__kolsch",
+      "id": "dru-bru_winter-2025_kolsch",
       "brewery": "Dru Bru",
       "name": "Kölsch",
       "abv": 5.0,
@@ -167,7 +167,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "dru-bru__anniversary-ale",
+      "id": "dru-bru_winter-2025_anniversary-ale",
       "brewery": "Dru Bru",
       "name": "Anniversary Ale",
       "abv": 6.8,
@@ -178,7 +178,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "dru-bru__bru-ski-patrol__2",
+      "id": "dru-bru_winter-2025_bru-ski-patrol_winter-2025_2",
       "brewery": "Dru Bru",
       "name": "Bru Ski Patrol",
       "abv": 4.8,
@@ -189,7 +189,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fast-fashion__universal-appeal",
+      "id": "fast-fashion_winter-2025_universal-appeal",
       "brewery": "Fast Fashion",
       "name": "Universal Appeal",
       "abv": 5.2,
@@ -200,7 +200,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fast-fashion__curtain-call",
+      "id": "fast-fashion_winter-2025_curtain-call",
       "brewery": "Fast Fashion",
       "name": "Curtain Call",
       "abv": 6.7,
@@ -211,7 +211,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "flying-bike-cooperative-brewery__gingerbread-sleigher-vienna-lager",
+      "id": "flying-bike-cooperative-brewery_winter-2025_gingerbread-sleigher-vienna-lager",
       "brewery": "Flying Bike Cooperative Brewery",
       "name": "Gingerbread Sleigher Vienna Lager",
       "abv": 5.5,
@@ -221,7 +221,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "flying-bike-cooperative-brewery__solstice-pomegranate-peach-sour",
+      "id": "flying-bike-cooperative-brewery_winter-2025_solstice-pomegranate-peach-sour",
       "brewery": "Flying Bike Cooperative Brewery",
       "name": "Solstice Pomegranate Peach Sour",
       "abv": 6.2,
@@ -231,7 +231,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fremont-brewing__2025-bbomb",
+      "id": "fremont-brewing_winter-2025_2025-bbomb",
       "brewery": "Fremont Brewing",
       "name": "2025 BBOMB",
       "abv": 14.0,
@@ -241,7 +241,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fremont-brewing__extra-lush",
+      "id": "fremont-brewing_winter-2025_extra-lush",
       "brewery": "Fremont Brewing",
       "name": "Extra Lush",
       "abv": 9.0,
@@ -252,7 +252,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fremont-brewing__2021-rusty-nail",
+      "id": "fremont-brewing_winter-2025_2021-rusty-nail",
       "brewery": "Fremont Brewing",
       "name": "2021 Rusty Nail",
       "abv": 14.2,
@@ -263,7 +263,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "fremont-brewing__lost-lake-dry-cider",
+      "id": "fremont-brewing_winter-2025_lost-lake-dry-cider",
       "brewery": "Fremont Brewing",
       "name": "Lost Lake Dry Cider",
       "abv": 6.5,
@@ -274,7 +274,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "garden-path-fermentation__the-little-horse-around",
+      "id": "garden-path-fermentation_winter-2025_the-little-horse-around",
       "brewery": "Garden Path Fermentation",
       "name": "The Little Horse Around.",
       "abv": 4.5,
@@ -285,7 +285,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "garden-path-fermentation__the-golden-age",
+      "id": "garden-path-fermentation_winter-2025_the-golden-age",
       "brewery": "Garden Path Fermentation",
       "name": "The Golden Age.",
       "abv": 6.3,
@@ -296,7 +296,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "garden-path-fermentation__this-is-a-crush-story",
+      "id": "garden-path-fermentation_winter-2025_this-is-a-crush-story",
       "brewery": "Garden Path Fermentation",
       "name": "(This is A) Crush Story.",
       "abv": 6.7,
@@ -307,7 +307,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "garden-path-fermentation__the-spontaneous-ferment-5-year-blend-on-raspberries-and-blue-haskap",
+      "id": "garden-path-fermentation_winter-2025_the-spontaneous-ferment-5-year-blend-on-raspberries-and-blue-haskap",
       "brewery": "Garden Path Fermentation",
       "name": "The Spontaneous Ferment: 5-Year Blend on Raspberries & Blue Haskap.",
       "abv": 6.8,
@@ -318,50 +318,52 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "garden-path-fermentation__tbd",
+      "id": "garden-path-fermentation_winter-2025_pinot-noir",
       "brewery": "Garden Path Fermentation",
-      "name": "TBD",
+      "name": "Pinot Noir",
       "abv": null,
-      "style": "",
+      "style": "Wine",
       "abvStyleRaw": "",
+	  "description": "Pinot Noir from Skagit Valley",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "georgetown-brewing-company__barrel-aged-18lb-porter",
+      "id": "georgetown-brewing-company_winter-2025_barrel-aged-18lb-porter",
       "brewery": "Georgetown Brewing Company",
       "name": "Barrel Aged 18lb Porter",
       "abv": 9.7,
-      "style": "",
+      "style": "Porter",
       "abvStyleRaw": "9.70%",
       "description": "This imperial version of our 9lb Porter was aged for nearly a year in bourbon barrels. The vanilla and bourbon notes from barrel-aging intensifies the plush, roasted, and aromatic chocolate notes, making this a winter sipper sure to please.",
       "season": "Winter",
-      "year": 2025
+      "year": 2025,
+	  "tags": ["barrel aged"]
     },
     {
-      "id": "georgetown-brewing-company__pirate-captian-dark-lager",
+      "id": "georgetown-brewing-company_winter-2025_pirate-captian-dark-lager",
       "brewery": "Georgetown Brewing Company",
       "name": "Pirate Captian Dark Lager",
       "abv": 6.0,
-      "style": "",
+      "style": "Dark Lager",
       "abvStyleRaw": "6%",
       "description": "A robust lager, rich with chocolate aromas and roasted flavors. This lager starts smooth and light, yet finishes with a velvety mouthfeel enjoyed by working captains and partying pirates alike.",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "georgetown-brewing-company__sky-of-life-golden-ale-w-tangerine",
+      "id": "georgetown-brewing-company_winter-2025_sky-of-life-golden-ale-w-tangerine",
       "brewery": "Georgetown Brewing Company",
       "name": "Sky of Life Golden Ale w/Tangerine",
       "abv": 6.6,
-      "style": "",
+      "style": "Golden Ale",
       "abvStyleRaw": "6.60%",
       "description": "A new sour from brewer Craig, this ale is giving mango and pineapple on the tropical front, and a bright sweet citrusy pop thanks to the tangerine addition. The varied malt bill contributes to a soft mouthfeel and complex notes courtesy of the rye (lingering spice), wheat (soft & pillowy), spelt (grapenut), and light Munich (fresh sweet rolls). Contains wheat.",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "ghostfish-brewing__little-redhead",
+      "id": "ghostfish-brewing_winter-2025_little-redhead",
       "brewery": "Ghostfish Brewing",
       "name": "Little Redhead",
       "abv": 6.6,
@@ -372,7 +374,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ghostfish-brewing__stocking-stuffer",
+      "id": "ghostfish-brewing_winter-2025_stocking-stuffer",
       "brewery": "Ghostfish Brewing",
       "name": "Stocking Stuffer",
       "abv": 5.7,
@@ -383,7 +385,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ghostfish-brewing__peak-buster",
+      "id": "ghostfish-brewing_winter-2025_peak-buster",
       "brewery": "Ghostfish Brewing",
       "name": "Peak Buster",
       "abv": 8.0,
@@ -394,7 +396,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "here-today-brewery-and-kitchen__sharpie-mustache",
+      "id": "here-today-brewery-and-kitchen_winter-2025_sharpie-mustache",
       "brewery": "Here Today Brewery & Kitchen",
       "name": "Sharpie Mustache",
       "abv": 10.0,
@@ -405,7 +407,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "here-today-brewery-and-kitchen__double-r",
+      "id": "here-today-brewery-and-kitchen_winter-2025_double-r",
       "brewery": "Here Today Brewery & Kitchen",
       "name": "Double R",
       "abv": 5.8,
@@ -416,7 +418,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "here-today-brewery-and-kitchen__hyperstep",
+      "id": "here-today-brewery-and-kitchen_winter-2025_hyperstep",
       "brewery": "Here Today Brewery & Kitchen",
       "name": "Hyperstep",
       "abv": 6.7,
@@ -427,7 +429,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__nitro-peppermint-mocha",
+      "id": "icicle-brewing-company_winter-2025_nitro-peppermint-mocha",
       "brewery": "Icicle Brewing Company",
       "name": "Nitro Peppermint Mocha",
       "abv": 10.5,
@@ -438,7 +440,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__nitro-darker-persuasion-caramel-macchiato-stout",
+      "id": "icicle-brewing-company_winter-2025_nitro-darker-persuasion-caramel-macchiato-stout",
       "brewery": "Icicle Brewing Company",
       "name": "Nitro Darker Persuasion Caramel Macchiato Stout",
       "abv": 9.0,
@@ -449,7 +451,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__whispers-in-the-nebula-imperial-stout",
+      "id": "icicle-brewing-company_winter-2025_whispers-in-the-nebula-imperial-stout",
       "brewery": "Icicle Brewing Company",
       "name": "Whispers In the Nebula Imperial Stout",
       "abv": 9.5,
@@ -460,7 +462,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__2024-barrel-aged-darkest-persuasion-imperial-stout",
+      "id": "icicle-brewing-company_winter-2025_2024-barrel-aged-darkest-persuasion-imperial-stout",
       "brewery": "Icicle Brewing Company",
       "name": "2024 Barrel-Aged Darkest Persuasion Imperial Stout",
       "abv": 11.0,
@@ -471,7 +473,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__enchantments-hazy-ipa-no-24",
+      "id": "icicle-brewing-company_winter-2025_enchantments-hazy-ipa-no-24",
       "brewery": "Icicle Brewing Company",
       "name": "Enchantments Hazy IPA No. 24",
       "abv": 6.9,
@@ -482,7 +484,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "icicle-brewing-company__unnamed",
+      "id": "icicle-brewing-company_winter-2025_unnamed",
       "brewery": "Icicle Brewing Company",
       "name": "",
       "abv": null,
@@ -492,7 +494,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ilk-beer__remember-the-porter",
+      "id": "ilk-beer_winter-2025_remember-the-porter",
       "brewery": "Ilk Beer",
       "name": "Remember the Porter",
       "abv": 4.6,
@@ -503,7 +505,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ilk-beer__spare-time-in-bodega-bay",
+      "id": "ilk-beer_winter-2025_spare-time-in-bodega-bay",
       "brewery": "Ilk Beer",
       "name": "Spare Time in Bodega Bay",
       "abv": 6.8,
@@ -514,7 +516,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ilk-beer__tottens-best-bitter",
+      "id": "ilk-beer_winter-2025_tottens-best-bitter",
       "brewery": "Ilk Beer",
       "name": "Tottens Best Bitter",
       "abv": 3.8,
@@ -525,7 +527,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "jotunn-ciderhouse__snowdazzle-citrus",
+      "id": "jotunn-ciderhouse_winter-2025_snowdazzle-citrus",
       "brewery": "Jötunn Ciderhouse",
       "name": "Snowdazzle Citrus",
       "abv": 6.4,
@@ -536,7 +538,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "jotunn-ciderhouse__pretty-berry",
+      "id": "jotunn-ciderhouse_winter-2025_pretty-berry",
       "brewery": "Jötunn Ciderhouse",
       "name": "Pretty Berry",
       "abv": 6.6,
@@ -547,7 +549,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "jotunn-ciderhouse__night-market",
+      "id": "jotunn-ciderhouse_winter-2025_night-market",
       "brewery": "Jötunn Ciderhouse",
       "name": "Night Market",
       "abv": 6.7,
@@ -558,7 +560,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "kulshan-brewing-co__royal-tannenbaum",
+      "id": "kulshan-brewing-co_winter-2025_royal-tannenbaum",
       "brewery": "Kulshan Brewing Co.",
       "name": "Royal Tannenbaum",
       "abv": 8.6,
@@ -569,7 +571,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "kulshan-brewing-co__barrel-aged-kitten-mittens",
+      "id": "kulshan-brewing-co_winter-2025_barrel-aged-kitten-mittens",
       "brewery": "Kulshan Brewing Co.",
       "name": "Barrel Aged Kitten Mittens",
       "abv": 12.0,
@@ -580,7 +582,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "kulshan-brewing-co__cran-you-kick-it",
+      "id": "kulshan-brewing-co_winter-2025_cran-you-kick-it",
       "brewery": "Kulshan Brewing Co.",
       "name": "Cran You Kick It?",
       "abv": 4.3,
@@ -591,7 +593,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "kulshan-brewing-co__zero-to-hero",
+      "id": "kulshan-brewing-co_winter-2025_zero-to-hero",
       "brewery": "Kulshan Brewing Co.",
       "name": "Zero to Hero",
       "abv": 0.0,
@@ -601,7 +603,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ladd-and-lass-brewing__deprived-of-light",
+      "id": "ladd-and-lass-brewing_winter-2025_deprived-of-light",
       "brewery": "Ladd & Lass Brewing",
       "name": "Deprived of Light",
       "abv": null,
@@ -611,7 +613,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ladd-and-lass-brewing__pyramid-of-haze",
+      "id": "ladd-and-lass-brewing_winter-2025_pyramid-of-haze",
       "brewery": "Ladd & Lass Brewing",
       "name": "Pyramid of Haze",
       "abv": null,
@@ -621,7 +623,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ladd-and-lass-brewing__fri-brewer-s-choice",
+      "id": "ladd-and-lass-brewing_winter-2025_fri-brewer-s-choice",
       "brewery": "Ladd & Lass Brewing",
       "name": "(FRI) Brewer's Choice",
       "abv": null,
@@ -632,7 +634,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "ladd-and-lass-brewing__sat-barrel-aged-year-2-2024",
+      "id": "ladd-and-lass-brewing_winter-2025_sat-barrel-aged-year-2-2024",
       "brewery": "Ladd & Lass Brewing",
       "name": "(SAT) Barrel-aged Year 2 (2024)",
       "abv": null,
@@ -642,7 +644,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "matchless-brewing__beermosa",
+      "id": "matchless-brewing_winter-2025_beermosa",
       "brewery": "Matchless Brewing",
       "name": "Beermosa",
       "abv": 6.8,
@@ -653,7 +655,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "matchless-brewing__winterberry-sour",
+      "id": "matchless-brewing_winter-2025_winterberry-sour",
       "brewery": "Matchless Brewing",
       "name": "Winterberry Sour",
       "abv": 5.7,
@@ -664,7 +666,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "matchless-brewing__cold-chocolate",
+      "id": "matchless-brewing_winter-2025_cold-chocolate",
       "brewery": "Matchless Brewing",
       "name": "Cold Chocolate",
       "abv": 8.0,
@@ -675,7 +677,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "metier-brewing-company__central-calling-ipa",
+      "id": "metier-brewing-company_winter-2025_central-calling-ipa",
       "brewery": "Metier Brewing Company",
       "name": "Central Calling IPA",
       "abv": 6.5,
@@ -686,18 +688,18 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "metier-brewing-company__schwarzbier",
+      "id": "metier-brewing-company_winter-2025_schwarzbier",
       "brewery": "Metier Brewing Company",
       "name": "Schwarzbier",
       "abv": 5.4,
-      "style": "",
+      "style": "Schwarzbier",
       "abvStyleRaw": "5.40%",
       "description": "German for Black Beer, this dark lager showcases chocolate aromas and flavors with a mild roastiness. Medium bodied with a clean finish.",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "old-stove-brewing-company__quiet-eon-2025",
+      "id": "old-stove-brewing-company_winter-2025_quiet-eon-2025",
       "brewery": "Old Stove Brewing Company",
       "name": "Quiet Eon 2025",
       "abv": null,
@@ -708,7 +710,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "old-stove-brewing-company__quiet-eon-2025__2",
+      "id": "old-stove-brewing-company_winter-2025_quiet-eon-2025_winter-2025_2",
       "brewery": "Old Stove Brewing Company",
       "name": "Quiet Eon 2025",
       "abv": null,
@@ -719,7 +721,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "old-stove-brewing-company__polar-rye-zd-winter-ipa-holiday-edition",
+      "id": "old-stove-brewing-company_winter-2025_polar-rye-zd-winter-ipa-holiday-edition",
       "brewery": "Old Stove Brewing Company",
       "name": "Polar-Rye'zd Winter IPA - Holiday Edition",
       "abv": 7.5,
@@ -730,7 +732,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "peace-of-mind-brewing__xenowort",
+      "id": "peace-of-mind-brewing_winter-2025_xenowort",
       "brewery": "Peace of Mind Brewing",
       "name": "Xenowort",
       "abv": 7.0,
@@ -741,7 +743,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "peace-of-mind-brewing__nakatomi-porter",
+      "id": "peace-of-mind-brewing_winter-2025_nakatomi-porter",
       "brewery": "Peace of Mind Brewing",
       "name": "Nakatomi Porter",
       "abv": 5.5,
@@ -752,7 +754,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "peace-of-mind-brewing__dang-it-bobby",
+      "id": "peace-of-mind-brewing_winter-2025_dang-it-bobby",
       "brewery": "Peace of Mind Brewing",
       "name": "Dang it, Bobby!",
       "abv": 5.0,
@@ -763,7 +765,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "postdoc-brewing-company__falling-spikey-pods",
+      "id": "postdoc-brewing-company_winter-2025_falling-spikey-pods",
       "brewery": "Postdoc Brewing Company",
       "name": "Falling Spikey Pods",
       "abv": 5.2,
@@ -774,7 +776,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "postdoc-brewing-company__cosmic-dust-analyzer",
+      "id": "postdoc-brewing-company_winter-2025_cosmic-dust-analyzer",
       "brewery": "Postdoc Brewing Company",
       "name": "Cosmic Dust Analyzer",
       "abv": 5.9,
@@ -785,7 +787,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "postdoc-brewing-company__l-a-b-partner-w-cranberry",
+      "id": "postdoc-brewing-company_winter-2025_l-a-b-partner-w-cranberry",
       "brewery": "Postdoc Brewing Company",
       "name": "L.A.B. Partner w/ Cranberry",
       "abv": 4.6,
@@ -796,7 +798,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "postdoc-brewing-company__2024-bba-demon-star-cinnamon",
+      "id": "postdoc-brewing-company_winter-2025_2024-bba-demon-star-cinnamon",
       "brewery": "Postdoc Brewing Company",
       "name": "2024 BBA Demon Star Cinnamon",
       "abv": 10.7,
@@ -807,7 +809,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "postdoc-brewing-company__2025-bba-demon-star-blueberry",
+      "id": "postdoc-brewing-company_winter-2025_2025-bba-demon-star-blueberry",
       "brewery": "Postdoc Brewing Company",
       "name": "2025 BBA Demon Star Blueberry",
       "abv": 11.5,
@@ -818,101 +820,101 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "remlinger-brewery__a-gose",
+      "id": "remlinger-brewery_winter-2025_guava-gose",
       "brewery": "Remlinger Brewery",
-      "name": "a Gose",
+      "name": "Guava Gose",
       "abv": 5.0,
-      "style": "",
+      "style": "Gose",
       "abvStyleRaw": "5%",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "remlinger-brewery__a-barley-wine",
+      "id": "remlinger-brewery_winter-2025_a-barlewine",
       "brewery": "Remlinger Brewery",
-      "name": "a Barley Wine",
+      "name": "a Barleywine",
       "abv": 9.7,
-      "style": "",
+      "style": "Barleywine",
       "abvStyleRaw": "9.70%",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "remlinger-brewery__a-tropical-black-pear-cider",
+      "id": "remlinger-brewery_winter-2025_a-tropical-black-pear-cider",
       "brewery": "Remlinger Brewery",
       "name": "a Tropical Black Pear Cider",
       "abv": 6.8,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "6.80%",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__george-s-washington-cider",
+      "id": "republic-of-cider_winter-2025_george-s-washington-cider",
       "brewery": "Republic of Cider",
       "name": "George's Washington Cider",
       "abv": 6.4,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "6.4",
       "description": "Belgian inspired Dry",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__plum-bubbly",
+      "id": "republic-of-cider_winter-2025_plum-bubbly",
       "brewery": "Republic of Cider",
       "name": "Plum Bubbly",
       "abv": 6.4,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "6.4",
       "description": "Dry tart plum",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__more-cowbell",
+      "id": "republic-of-cider_winter-2025_more-cowbell",
       "brewery": "Republic of Cider",
       "name": "More Cowbell",
       "abv": 6.9,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "6.9",
       "description": "Farmhouse pet-nat",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__roasted-hatch-chile",
+      "id": "republic-of-cider_winter-2025_roasted-hatch-chile",
       "brewery": "Republic of Cider",
       "name": "Roasted Hatch Chile",
       "abv": 6.8,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "6.8",
       "description": "Fresh roasted hatch chilies cold soaked in cider, finished w/ agave.",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__tbd",
+      "id": "republic-of-cider_winter-2025_tbd",
       "brewery": "Republic of Cider",
       "name": "TBD",
       "abv": null,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "republic-of-cider__mr-lee-s-formosa-fizz",
+      "id": "republic-of-cider_winter-2025_mr-lee-s-formosa-fizz",
       "brewery": "Republic of Cider",
       "name": "Mr. Lee's Formosa Fizz",
       "abv": 0.0,
-      "style": "",
+      "style": "Cider",
       "abvStyleRaw": "0.00%",
       "season": "Winter",
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__festive-ale",
+      "id": "reuben-s-brews_winter-2025_festive-ale",
       "brewery": "Reuben's Brews",
       "name": "Festive Ale",
       "abv": 7.5,
@@ -923,7 +925,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__julebok",
+      "id": "reuben-s-brews_winter-2025_julebok",
       "brewery": "Reuben's Brews",
       "name": "Julebok",
       "abv": 7.0,
@@ -934,7 +936,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__2020-vintage-bbis",
+      "id": "reuben-s-brews_winter-2025_2020-vintage-bbis",
       "brewery": "Reuben's Brews",
       "name": "2020 Vintage BBIS",
       "abv": 14.0,
@@ -945,7 +947,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__pecan-pie-three-ryes-men-barrel-aged-barley-wine-13-7-barrel-aged-barley-wine",
+      "id": "reuben-s-brews_winter-2025_pecan-pie-three-ryes-men-barrel-aged-barley-wine-13-7-barrel-aged-barley-wine",
       "brewery": "Reuben's Brews",
       "name": "Pecan Pie Three Ryes Men Barrel Aged Barley Wine 13.7% Barrel Aged Barley Wine",
       "abv": 13.7,
@@ -956,7 +958,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__party-on-na-ipa",
+      "id": "reuben-s-brews_winter-2025_party-on-na-ipa",
       "brewery": "Reuben's Brews",
       "name": "Party On NA IPA",
       "abv": null,
@@ -967,7 +969,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "reuben-s-brews__party-on-na-gold",
+      "id": "reuben-s-brews_winter-2025_party-on-na-gold",
       "brewery": "Reuben's Brews",
       "name": "Party On NA Gold",
       "abv": null,
@@ -977,7 +979,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "rooftop-brewing-co__jolly-roger-holiday-ale",
+      "id": "rooftop-brewing-co_winter-2025_jolly-roger-holiday-ale",
       "brewery": "Rooftop Brewing Co",
       "name": "Jolly Roger Holiday Ale",
       "abv": 9.5,
@@ -988,7 +990,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "rooftop-brewing-co__scotch-scotch-scotchity-scotch-ale",
+      "id": "rooftop-brewing-co_winter-2025_scotch-scotch-scotchity-scotch-ale",
       "brewery": "Rooftop Brewing Co",
       "name": "Scotch Scotch Scotchity Scotch Ale",
       "abv": 8.0,
@@ -999,7 +1001,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "single-hill-brewing-company__duplicator",
+      "id": "single-hill-brewing-company_winter-2025_duplicator",
       "brewery": "Single Hill Brewing Company",
       "name": "Duplicator",
       "abv": 7.6,
@@ -1010,7 +1012,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "single-hill-brewing-company__truth-watcher",
+      "id": "single-hill-brewing-company_winter-2025_truth-watcher",
       "brewery": "Single Hill Brewing Company",
       "name": "Truth Watcher",
       "abv": 5.3,
@@ -1021,7 +1023,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "single-hill-brewing-company__overstory",
+      "id": "single-hill-brewing-company_winter-2025_overstory",
       "brewery": "Single Hill Brewing Company",
       "name": "Overstory",
       "abv": 12.3,
@@ -1032,7 +1034,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "snoqualmie-falls-brewery__steam-train-porter",
+      "id": "snoqualmie-falls-brewery_winter-2025_steam-train-porter",
       "brewery": "Snoqualmie Falls Brewery",
       "name": "Steam Train Porter",
       "abv": 5.0,
@@ -1043,7 +1045,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "snoqualmie-falls-brewery__axe-men",
+      "id": "snoqualmie-falls-brewery_winter-2025_axe-men",
       "brewery": "Snoqualmie Falls Brewery",
       "name": "Axe Men",
       "abv": 7.5,
@@ -1054,7 +1056,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "stoup-brewing__powder-tracks",
+      "id": "stoup-brewing_winter-2025_powder-tracks",
       "brewery": "Stoup Brewing",
       "name": "Powder Tracks",
       "abv": 8.2,
@@ -1065,7 +1067,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "stoup-brewing__schwarzbier",
+      "id": "stoup-brewing_winter-2025_schwarzbier",
       "brewery": "Stoup Brewing",
       "name": "Schwarzbier",
       "abv": 4.8,
@@ -1076,7 +1078,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "stoup-brewing__chrome-posies-double-hazy-ipa-8-0",
+      "id": "stoup-brewing_winter-2025_chrome-posies-double-hazy-ipa-8-0",
       "brewery": "Stoup Brewing",
       "name": "Chrome Posies Double Hazy IPA 8.0%",
       "abv": 7.0,
@@ -1086,7 +1088,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "structures-brewing__doppelbock",
+      "id": "structures-brewing_winter-2025_doppelbock",
       "brewery": "Structures Brewing",
       "name": "Doppelbock",
       "abv": 8.1,
@@ -1097,7 +1099,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "structures-brewing__julbock",
+      "id": "structures-brewing_winter-2025_julbock",
       "brewery": "Structures Brewing",
       "name": "Julbock",
       "abv": 7.4,
@@ -1108,7 +1110,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "structures-brewing__seeing-things",
+      "id": "structures-brewing_winter-2025_seeing-things",
       "brewery": "Structures Brewing",
       "name": "Seeing Things",
       "abv": 8.3,
@@ -1119,7 +1121,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "structures-brewing__thank-you-for-7-years",
+      "id": "structures-brewing_winter-2025_thank-you-for-7-years",
       "brewery": "Structures Brewing",
       "name": "Thank you for 7 years",
       "abv": 11.6,
@@ -1130,7 +1132,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "terramar-brewstillery__rain-shadow-stout",
+      "id": "terramar-brewstillery_winter-2025_rain-shadow-stout",
       "brewery": "Terramar Brewstillery",
       "name": "Rain Shadow Stout",
       "abv": 6.0,
@@ -1141,7 +1143,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "terramar-brewstillery__frigid-zest-cold-ipa",
+      "id": "terramar-brewstillery_winter-2025_frigid-zest-cold-ipa",
       "brewery": "Terramar Brewstillery",
       "name": "Frigid Zest Cold IPA",
       "abv": 6.8,
@@ -1152,7 +1154,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "terramar-brewstillery__raspberry-blueberry-harvest-cider",
+      "id": "terramar-brewstillery_winter-2025_raspberry-blueberry-harvest-cider",
       "brewery": "Terramar Brewstillery",
       "name": "Raspberry Blueberry Harvest Cider",
       "abv": 6.9,
@@ -1163,7 +1165,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "triplehorn-brewing__stupid-monk-e",
+      "id": "triplehorn-brewing_winter-2025_stupid-monk-e",
       "brewery": "Triplehorn Brewing",
       "name": "Stupid Monk-E",
       "abv": 9.0,
@@ -1174,7 +1176,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "triplehorn-brewing__raise-your-horns-ryebock-lager",
+      "id": "triplehorn-brewing_winter-2025_raise-your-horns-ryebock-lager",
       "brewery": "Triplehorn Brewing",
       "name": "Raise Your Horns Ryebock Lager",
       "abv": 7.3,
@@ -1185,7 +1187,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "triplehorn-brewing__wicked-pissah-ne-ipa",
+      "id": "triplehorn-brewing_winter-2025_wicked-pissah-ne-ipa",
       "brewery": "Triplehorn Brewing",
       "name": "Wicked Pissah NE IPA",
       "abv": 6.7,
@@ -1196,7 +1198,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "varietal-beer-co__mirror-shades",
+      "id": "varietal-beer-co_winter-2025_mirror-shades",
       "brewery": "Varietal Beer Co",
       "name": "Mirror Shades",
       "abv": 6.7,
@@ -1207,7 +1209,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "varietal-beer-co__chocolate-cherry-stout",
+      "id": "varietal-beer-co_winter-2025_chocolate-cherry-stout",
       "brewery": "Varietal Beer Co",
       "name": "Chocolate Cherry Stout",
       "abv": 5.8,
@@ -1218,7 +1220,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "walking-man-brewing__cherry-stout",
+      "id": "walking-man-brewing_winter-2025_cherry-stout",
       "brewery": "Walking Man Brewing",
       "name": "Cherry Stout",
       "abv": 7.2,
@@ -1229,7 +1231,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "walking-man-brewing__old-stumblefoot-24",
+      "id": "walking-man-brewing_winter-2025_old-stumblefoot-24",
       "brewery": "Walking Man Brewing",
       "name": "Old Stumblefoot '24",
       "abv": 10.1,
@@ -1240,7 +1242,7 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "yonder-cider__wassail-spiced",
+      "id": "yonder-cider_winter-2025_wassail-spiced",
       "brewery": "Yonder Cider",
       "name": "Wassail Spiced",
       "abv": 6.9,
@@ -1251,13 +1253,57 @@ window.BEERS = [
       "year": 2025
     },
     {
-      "id": "yonder-cider__velvet-cashmere",
+      "id": "yonder-cider_winter-2025_velvet-cashmere",
       "brewery": "Yonder Cider",
       "name": "Velvet Cashmere",
       "abv": 8.9,
       "style": "Amaro Cider",
       "abvStyleRaw": "Amaro Cider / 8.9%",
       "description": "We've taken our Negroni-inspired winter seasonal - Cashmere - and blended it with Fast Penny Spirits' Americano amaro for a cider unlike any other.",
+      "season": "Winter",
+      "year": 2025
+    },
+    {
+      "id": "slightley-furry_winter-2025_cinnabear",
+      "brewery": "Slightly Furry",
+      "name": "CinnaBEAR",
+      "abv": 6.0,
+      "style": "Cider",
+      "abvStyleRaw": "6.0%",
+      "description": "The fox side of Slightly Furry started with this blend of Apple, Cinnamon, and Brown sugar as their first homebrew batch back in 2013. It was such a hit amongst their friends that they kept making more while they kept asking when it would be for sale. That feedback began the idea of Slightly Furry as we know today. So, we are bringing back the classic for you to enjoy any time of the year and be instantly transported into fall amongst gatherings of furry friends.",
+      "season": "Winter",
+      "year": 2025
+    },
+    {
+      "id": "slightley-furry_winter-2025_purrfectly-pear",
+      "brewery": "Slightly Furry",
+      "name": "Purrfectly Pear",
+      "abv": null,
+      "style": "Cider",
+      "abvStyleRaw": "",
+      "description": "Apples and Pears purrrfectly go together in this limited edition cider. It's a delightful balance of fresh juices that make this one an easy sipper or blended with some of our other ciders like CinnaBEAR for that warm spiced pear treat.",
+      "season": "Winter",
+      "year": 2025
+    },
+    {
+      "id": "slightley-furry_winter-2025_snepberry",
+      "brewery": "Slightly Furry",
+      "name": "SNEPberry Cranberry Cider",
+      "abv": null,
+      "style": "Cider",
+      "abvStyleRaw": "",
+      "description": "It's Cozy Season. Get ready to pounce on this purrrfectly tart cranberry cider! Our SNEPberry has a delightful berry bite and snowy-white finish, all inspired by the majestic snow leopard. It's a taste so good, it's practically a cuddle in a can.",
+      "season": "Winter",
+      "year": 2025
+    },
+    {
+      "id": "slightley-furry_winter-2025_cream-soda",
+      "brewery": "Slightly Furry",
+      "name": "C.R.E.A.M. Soda",
+      "abv": null,
+      "style": "Cider",
+      "abvStyleRaw": "",
+      "description": "idk",
       "season": "Winter",
       "year": 2025
     }
