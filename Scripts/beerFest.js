@@ -216,6 +216,8 @@ function render(list) {
 		node.querySelector(".brewery").textContent = beer.brewery;
 		node.querySelector(".meta").textContent = `${beer.year} • ${beer.season}`;
 		node.querySelector(".desc").textContent = beer.description;
+		const abvText = (beer.abv == null || Number.isNaN(beer.abv)) ? "ABV: —" : `ABV: ${beer.abv.toFixed(1)}%`;
+		node.querySelector(".abv").textContent = abvText;
 
 		// tags row (clickable)
 		const tagsRow = node.querySelector(".tagsRow");
@@ -418,8 +420,9 @@ function main() {
 		description: b.description ?? "",
 		year: Number(b.year),
 		season: b.season ?? "Unknown",
+		abv: b.abv == null || b.abv === "" ? null : Number(b.abv),
 		tags: Array.isArray(b.tags) ? b.tags : [],
-	})).filter(b => b.id); // drop any invalid rows
+	})).filter(b => b.id);
 
 	populateFilters();
 	setActiveProfileKey(profileKey);
