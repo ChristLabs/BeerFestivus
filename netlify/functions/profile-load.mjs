@@ -10,6 +10,17 @@ function json(status, body) {
 	});
 }
 
+function normalizeBoolMapKeys(obj) {
+	const out = {};
+	if (!obj || typeof obj !== "object") return out;
+
+	for (const [k, v] of Object.entries(obj)) {
+		const key = String(k ?? "").trim();
+		if (key && v === true) out[key] = true;
+	}
+	return out;
+}
+
 export default async (request) => {
 	try {
 		if (request.method !== "GET") {
@@ -27,7 +38,7 @@ export default async (request) => {
 		try {
 			data = await store.getJSON(blobKey);
 		} catch (e) {
-			// Blobs can throw for missing keys depending on runtime/version
+			// if missing/not readable, treat as not found
 			data = null;
 		}
 
@@ -37,6 +48,11 @@ export default async (request) => {
 				key,
 				found: false,
 				profile: { v: 1, favorites: {}, drank: {}, updatedAt: null },
+				context: {
+					CONTEXT: process.env.CONTEXT,
+					DEPLOY_ID: process.env.DEPLOY_ID,
+					SITE_ID: process.env.SITE_ID,
+				},
 			});
 		}
 
@@ -46,9 +62,14 @@ export default async (request) => {
 			found: true,
 			profile: {
 				v: 1,
-				favorites: data.favorites ?? {},
-				drank: data.drank ?? {},
+				favorites: normalizeBoolMapKeys(data.favorites),
+				drank: normalizeBoolMapKeys(data.drank),
 				updatedAt: data.updatedAt ?? null,
+			},
+			context: {
+				CONTEXT: process.env.CONTEXT,
+				DEPLOY_ID: process.env.DEPLOY_ID,
+				SITE_ID: process.env.SITE_ID,
 			},
 		});
 	} catch (e) {
@@ -57,6 +78,11 @@ export default async (request) => {
 			ok: false,
 			error: "Server error",
 			hint: e?.message || String(e),
+			context: {
+				CONTEXT: process.env.CONTEXT,
+				DEPLOY_ID: process.env.DEPLOY_ID,
+				SITE_ID: process.env.SITE_ID,
+			},
 		});
 	}
 };

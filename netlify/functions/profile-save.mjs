@@ -10,6 +10,17 @@ function json(status, body) {
 	});
 }
 
+function normalizeBoolMapKeys(obj) {
+	const out = {};
+	if (!obj || typeof obj !== "object") return out;
+
+	for (const [k, v] of Object.entries(obj)) {
+		const key = String(k ?? "").trim();
+		if (key && v === true) out[key] = true;
+	}
+	return out;
+}
+
 export default async (request) => {
 	try {
 		if (request.method !== "POST") {
@@ -25,10 +36,11 @@ export default async (request) => {
 			return json(400, { ok: false, error: "Invalid JSON body" });
 		}
 
+		// normalize payload
 		const payload = {
 			v: 1,
-			favorites: data.favorites && typeof data.favorites === "object" ? data.favorites : {},
-			drank: data.drank && typeof data.drank === "object" ? data.drank : {},
+			favorites: normalizeBoolMapKeys(data.favorites),
+			drank: normalizeBoolMapKeys(data.drank),
 			updatedAt: new Date().toISOString(),
 		};
 
@@ -37,8 +49,27 @@ export default async (request) => {
 
 		await store.setJSON(blobKey, payload);
 
-		return json(200, { ok: true, key, updatedAt: payload.updatedAt });
+		return json(200, {
+			ok: true,
+			key,
+			updatedAt: payload.updatedAt,
+			context: {
+				CONTEXT: process.env.CONTEXT,
+				DEPLOY_ID: process.env.DEPLOY_ID,
+				SITE_ID: process.env.SITE_ID,
+			},
+		});
 	} catch (e) {
-		return json(500, { ok: false, error: e });
+		console.error("profile-save error:", e);
+		return json(500, {
+			ok: false,
+			error: "Server error",
+			hint: e?.message || String(e),
+			context: {
+				CONTEXT: process.env.CONTEXT,
+				DEPLOY_ID: process.env.DEPLOY_ID,
+				SITE_ID: process.env.SITE_ID,
+			},
+		});
 	}
 };
