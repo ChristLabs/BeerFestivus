@@ -46,6 +46,6 @@ export default async (request) => {
       found: true,
     });
   } catch (e) {
-    return json(500, { ok: false, error: "Server error" });
+    return json(500, { ok: false, error: e });
   }
 };

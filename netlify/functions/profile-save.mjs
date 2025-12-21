@@ -39,6 +39,6 @@ export default async (request) => {
 
     return json(200, { ok: true, key, updatedAt: payload.updatedAt });
   } catch (e) {
-    return json(500, { ok: false, error: "Server error" });
+    return json(500, { ok: false, error: e });
   }
 };
