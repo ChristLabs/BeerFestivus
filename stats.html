@@ -56,25 +56,29 @@
 			</div>
 
 			<div class="row g-3 mb-3">
-				<div class="col-lg-6">
+				<div class="col-lg-5">
 					<div class="panel h-100">
 						<h2><i class="fa-solid fa-trophy me-2" style="color:var(--gold)"></i>Stamp leaderboard</h2>
 						<div id="leaders"></div>
 						<div class="muted small mt-3" id="myRank"></div>
 					</div>
 				</div>
-				<div class="col-lg-6">
+				<div class="col-lg-7">
 					<div class="panel h-100">
-						<h2><i class="fa-solid fa-star me-2" style="color:var(--gold)"></i>Crowd favorites</h2>
-						<ul class="top-list" id="topFav"></ul>
+						<h2><i class="fa-solid fa-ranking-star me-2" style="color:var(--gold)"></i>Rankings</h2>
+						<div class="seg mb-2" role="tablist" aria-label="Rank by" id="segBy">
+							<button type="button" data-v="beer" class="on">Beers</button>
+							<button type="button" data-v="brewery">Breweries</button>
+							<button type="button" data-v="style">Styles</button>
+						</div>
+						<div class="seg mb-3" role="tablist" aria-label="Measure" id="segWhat">
+							<button type="button" data-v="f" class="on"><i class="fa-solid fa-star"></i> Favorited</button>
+							<button type="button" data-v="s"><i class="fa-solid fa-stamp"></i> Stamped</button>
+							<button type="button" data-v="w"><i class="fa-solid fa-gift"></i> Wishlisted</button>
+						</div>
+						<ul class="top-list rank-list" id="ranking"></ul>
 					</div>
 				</div>
-			</div>
-
-			<div class="row g-3">
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-stamp me-2" style="color:var(--berry)"></i>Most stamped</h2><ul class="top-list" id="topStamp"></ul></div></div>
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-gift me-2" style="color:#4fc38a"></i>Most wanted</h2><ul class="top-list" id="topWish"></ul></div></div>
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-industry me-2" style="color:var(--gold)"></i>Busiest breweries</h2><ul class="top-list" id="topBrewery"></ul></div></div>
 			</div>
 		</div>
 	</main>
@@ -93,6 +97,18 @@
 		const me = (document.cookie.split("; ").find(r => r.startsWith("beerfest_profileKey=")) || "").split("=")[1];
 		const myName = me ? decodeURIComponent(me).trim().toLowerCase() : "";
 		let data = null;
+		let rankBy = "beer", rankWhat = "f";
+
+		// Group free-text styles into families so "Hazy IPA" and "West Coast IPA" count together.
+		const STYLE_FAMILIES = [
+			["Cider", /cider/], ["Non-alcoholic & soda", /non-alcoholic|soda|\bna\b/], ["Stout", /stout/], ["Porter", /porter/],
+			["IPA", /\bipa\b|india pale/], ["Sour", /sour|gose|kettle|wild/], ["Wheat", /\bwit\b|hefe|weizen|wheat/],
+			["Lager & pilsner", /lager|pils|helles|bock|dunkel|schwarz|k[oö]lsch|vienna/],
+			["Belgian & farmhouse", /saison|farmhouse|belgian|tripel|dubbel|bi[eè]re/],
+			["Strong & winter ale", /barleywine|wee heavy|scotch|scottish|strong|old ale|winter|warmer|holiday|festive/],
+			["Amber, red & brown", /brown|amber|\bred\b|\balt\b/], ["Pale & blonde ale", /pale|blonde|golden|cream ale/],
+		];
+		const styleFamily = style => (STYLE_FAMILIES.find(([, re]) => re.test(String(style || "").toLowerCase())) || ["Other"])[0];
 
 		function populateFests() {
 			const fests = [...new Map(BEERS.map(b => [festKey(b), `${b.season} ${b.year}`]))]
@@ -104,13 +120,39 @@
 			el.innerHTML = rows.length ? rows.join("") : `<li class="muted">${empty}</li>`;
 		}
 
-		function topBeers(field, n = 8) {
+		function renderRanking() {
 			const fest = $("fest").value;
-			return Object.entries(data.beers)
-				.filter(([id, c]) => c[field] > 0 && beerById.get(id) && festKey(beerById.get(id)) === fest)
-				.sort((a, b) => b[1][field] - a[1][field])
-				.slice(0, n)
-				.map(([id, c]) => { const b = beerById.get(id); return `<li><span>${esc(b.name)}<span class="who">${esc(b.brewery)} · ${esc(b.style)}</span></span><strong>${c[field]}</strong></li>`; });
+			const lineup = BEERS.filter(b => festKey(b) === fest);
+			const verb = { f: "favorites", s: "stamps", w: "wishlists" }[rankWhat];
+			let rows;
+			if (rankBy === "beer") {
+				rows = lineup.map(b => ({ label: b.name, sub: `${b.brewery} · ${b.style}`, n: data.beers[b.id]?.[rankWhat] || 0 }));
+			} else {
+				const groups = new Map();
+				for (const b of lineup) {
+					const k = rankBy === "brewery" ? b.brewery : styleFamily(b.style);
+					const g = groups.get(k) || { label: k, n: 0, beers: 0 };
+					g.n += data.beers[b.id]?.[rankWhat] || 0;
+					g.beers++;
+					groups.set(k, g);
+				}
+				rows = [...groups.values()].map(g => ({ ...g, sub: `${g.beers} beer${g.beers === 1 ? "" : "s"} · ${(g.n / g.beers).toFixed(1)} ${verb} per beer` }));
+			}
+			rows = rows.filter(r => r.n > 0).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)).slice(0, 10);
+			const max = rows[0]?.n || 1;
+			list($("ranking"), rows.map((r, i) => `
+				<li><span class="rank-num">${i + 1}</span><span class="flex-grow-1">${esc(r.label)}<span class="who">${esc(r.sub)}</span>
+				<span class="rank-bar"><span style="width:${Math.round(r.n / max * 100)}%"></span></span></span><strong>${r.n}</strong></li>`), `No ${verb} yet`);
+		}
+
+		for (const [id, set] of [["segBy", v => rankBy = v], ["segWhat", v => rankWhat = v]]) {
+			$(id).addEventListener("click", e => {
+				const btn = e.target.closest("button");
+				if (!btn) return;
+				set(btn.dataset.v);
+				for (const b of $(id).querySelectorAll("button")) b.classList.toggle("on", b === btn);
+				if (data) renderRanking();
+			});
 		}
 
 		function render() {
@@ -151,13 +193,7 @@
 			const myIdx = ranked.findIndex(p => p.name === myName);
 			$("myRank").textContent = myIdx >= 10 ? `You're #${myIdx + 1} with ${ranked[myIdx].s} stamps.` : (!myName ? "Save a profile on the passport page to join the leaderboard." : "");
 
-			list($("topFav"), topBeers("f", 10));
-			list($("topStamp"), topBeers("s"));
-			list($("topWish"), topBeers("w"));
-
-			const byBrewery = new Map();
-			for (const b of lineup) { const s = data.beers[b.id]?.s || 0; if (s) byBrewery.set(b.brewery, (byBrewery.get(b.brewery) || 0) + s); }
-			list($("topBrewery"), [...byBrewery].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([br, n]) => `<li><span>${esc(br)}</span><strong>${n}</strong></li>`));
+			renderRanking();
 		}
 
 		async function load() {

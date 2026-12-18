@@ -32,6 +32,7 @@
 				</a>
 
 				<div class="d-flex gap-2 align-items-center">
+					<button class="btn btn-festive-outline" type="button" id="btnHelp" title="How it works" aria-label="How it works"><i class="fa-solid fa-circle-question"></i></button>
 					<a class="btn btn-festive-outline" href="stats.html" title="Stats and leaderboard"><i class="fa-solid fa-trophy"></i><span class="d-none d-sm-inline ms-1">Stats</span></a>
 					<span class="profile-label" id="activeProfileLabel">No profile</span>
 					<div class="dropdown">
@@ -113,6 +114,41 @@
 			<div class="d-flex">
 				<div class="toast-body" id="toastText"></div>
 				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
+
+	<!-- How it works (shown on first visit) -->
+	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content help">
+				<div class="modal-header border-0 pb-0">
+					<h5 class="modal-title" id="helpTitle">Your tasting passport 🎄</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<ol class="help-steps">
+						<li>
+							<span class="help-icon wish"><i class="fa-solid fa-gift"></i></span>
+							<div><strong>Wishlist</strong> the beers you'd like to try. Build your list before the fest, then work through it.</div>
+						</li>
+						<li>
+							<span class="help-icon stamp"><i class="fa-solid fa-stamp"></i></span>
+							<div><strong>Stamp</strong> each beer once you've tried it. It comes off your wishlist and fills your passport.</div>
+						</li>
+						<li>
+							<span class="help-icon fav"><i class="fa-solid fa-star"></i></span>
+							<div><strong>Favorite</strong> the ones you loved, so you can find them again later.</div>
+						</li>
+					</ol>
+					<div class="help-tip">
+						<i class="fa-solid fa-trophy"></i>
+						<div><strong>Save a profile</strong> from the Profile menu to keep your passport across devices and climb the <a href="stats.html">stamp leaderboard</a>.</div>
+					</div>
+				</div>
+				<div class="modal-footer border-0 pt-0">
+					<button class="btn btn-festive w-100" data-bs-dismiss="modal">Let's drink!</button>
+				</div>
 			</div>
 		</div>
 	</div>

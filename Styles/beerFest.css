@@ -495,3 +495,26 @@ main, header, footer { position: relative; z-index: 1; }
 	.panel { padding: 1rem; }
 	.stat-num { font-size: 1.6rem; }
 }
+
+/* segmented control + rankings */
+.seg { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border-radius: 999px; background: rgba(7, 26, 19, .6); border: 1px solid rgba(246, 241, 231, .12); }
+.seg button { border: 0; background: transparent; color: var(--snow-dim); padding: .35rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.seg button:hover { color: var(--snow); }
+.seg button.on { background: var(--snow); color: var(--pine-900); }
+.rank-list li { align-items: flex-start; }
+.rank-num { width: 1.6rem; flex: 0 0 auto; color: var(--muted); font-weight: 700; padding-top: .05rem; }
+.rank-bar { display: block; height: 4px; border-radius: 999px; background: rgba(246, 241, 231, .08); margin-top: .35rem; overflow: hidden; }
+.rank-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #f6d88b); border-radius: 999px; }
+
+/* how-it-works popup */
+.help-steps { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .9rem; }
+.help-steps li { display: flex; gap: .9rem; align-items: flex-start; }
+.help-icon { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 12px; display: grid; place-items: center; font-size: 1.05rem; }
+.help-icon.wish { background: rgba(79, 195, 138, .18); color: #9ff0c6; border: 1px solid #4fc38a; }
+.help-icon.stamp { background: rgba(200, 50, 60, .22); color: #ffc9cd; border: 1px solid var(--berry); }
+.help-icon.fav { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+.help-steps strong { color: var(--snow); }
+.help-steps div { color: var(--snow-dim); line-height: 1.45; }
+.help-tip { display: flex; gap: .75rem; padding: .8rem 1rem; border-radius: 12px; background: rgba(7, 26, 19, .6); border: 1px dashed rgba(232, 184, 74, .35); color: var(--snow-dim); font-size: .9rem; }
+.help-tip i { color: var(--gold); margin-top: .2rem; }
+.help-tip a { color: var(--gold); }

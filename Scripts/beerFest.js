@@ -70,6 +70,7 @@ const el = {
 };
 
 const saveModal = new bootstrap.Modal(el.saveModal);
+const helpModal = new bootstrap.Modal($("helpModal"));
 const syncModal = new bootstrap.Modal(el.syncModal);
 const toast = bootstrap.Toast.getOrCreateInstance(el.toast, { delay: 2200 });
 
@@ -412,6 +413,11 @@ function wireEvents() {
 		setView("all");
 	});
 
+	$("btnHelp").addEventListener("click", () => helpModal.show());
+	$("helpModal").addEventListener("hidden.bs.modal", () => {
+		try { localStorage.setItem("beerfest_seen_help", "1"); } catch { /* private mode */ }
+	});
+
 	el.btnSave.addEventListener("click", async () => {
 		if (!profileKey) {
 			el.saveKey.value = "";
@@ -515,6 +521,11 @@ function main() {
 
 	// Server sync only works on Netlify (functions available). Locally it fails
 	// quietly and the localStorage copy is used.
+	// First visit: explain wishlist / stamp / favorite.
+	let seenHelp = false;
+	try { seenHelp = localStorage.getItem("beerfest_seen_help") === "1"; } catch { /* private mode */ }
+	if (!seenHelp) helpModal.show();
+
 	if (profileKey) {
 		doSyncWithKey(profileKey).then(applyFilters).catch(() => { });
 	}
