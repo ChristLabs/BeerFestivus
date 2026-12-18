@@ -259,7 +259,9 @@ function onAction(beer, card, action) {
 		if (isStamped(beer.id)) {
 			// Tried it, so it's no longer something you still want to try.
 			delete profile.wishlist[beer.id];
-			notify(`🍺 ${beer.name} stamped!`);
+			notify(profileKey
+				? `🍺 ${beer.name} stamped!`
+				: `🍺 ${beer.name} stamped! Save a profile (top right) to show up on the leaderboard.`);
 		}
 	} else if (action === "fav") {
 		toggle("favorites", beer.id);

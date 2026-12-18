@@ -33,7 +33,7 @@ export default async (request) => {
 		const store = getStore("beerfest");
 		const { blobs } = await store.list({ prefix: "profiles/" });
 		const profiles = await Promise.all(
-			blobs.map(({ key }) => store.get(key, { type: "json" }).then(d => ({ key, d })).catch(() => ({ key, d: null })))
+			blobs.map(({ key }) => store.get(key, { type: "json", consistency: "strong" }).then(d => ({ key, d })).catch(() => ({ key, d: null })))
 		);
 
 		const beers = {}; // id -> { s, f, w }
@@ -60,7 +60,7 @@ export default async (request) => {
 			});
 		}
 
-		return json(200, { ok: true, generatedAt: new Date().toISOString(), beers, people }, 60);
+		return json(200, { ok: true, generatedAt: new Date().toISOString(), beers, people });
 	} catch (e) {
 		console.error("stats error:", e);
 		return json(500, { ok: false, error: "Server error" });

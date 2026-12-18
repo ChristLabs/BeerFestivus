@@ -80,7 +80,7 @@
 	</main>
 
 	<footer class="container pb-5 text-center site-footer">
-		Stats refresh every minute. Cheers! <i class="fa-solid fa-tree"></i>
+		Stats refresh every 30 seconds. Cheers! <i class="fa-solid fa-tree"></i>
 	</footer>
 
 	<script src="Scripts/beers.js"></script>
@@ -162,7 +162,7 @@
 
 		async function load() {
 			try {
-				const res = await fetch("/.netlify/functions/stats");
+				const res = await fetch("/.netlify/functions/stats", { cache: "no-store" });
 				const json = await res.json();
 				if (!res.ok || !json.ok) throw new Error();
 				data = json;
@@ -178,7 +178,10 @@
 		populateFests();
 		$("fest").addEventListener("change", () => data && render());
 		load();
-		setInterval(load, 60000);
+		setInterval(load, 30000);
+		// Coming back from the passport tab? Refresh right away.
+		document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+		window.addEventListener("pageshow", e => { if (e.persisted) load(); });
 	</script>
 </body>
 
