@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="theme-color" content="#0d2a1f" />
+	<title>Beer Festivus · Stats</title>
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+	<link rel="stylesheet" href="Styles/beerFest.css" />
+</head>
+
+<body>
+	<div class="snow" aria-hidden="true"></div>
+
+	<header class="hero">
+		<div class="lights" aria-hidden="true"></div>
+		<div class="container hero-inner d-flex align-items-center justify-content-between gap-3">
+			<a class="brand" href="Index.html">
+				<span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+				<span>
+					<span class="brand-title">Festivus Stats</span>
+					<span class="brand-sub" id="sub">How the fest is going</span>
+				</span>
+			</a>
+			<a class="btn btn-festive-outline" href="Index.html"><i class="fa-solid fa-beer-mug-empty"></i><span class="d-none d-sm-inline ms-1">Passport</span></a>
+		</div>
+	</header>
+
+	<main class="container py-4">
+		<div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+			<select class="form-select page-select" id="fest" style="max-width: 220px;" aria-label="Festival"></select>
+			<span class="muted small" id="updated"></span>
+		</div>
+
+		<div class="panel text-center py-5 d-none" id="err">
+			<div class="empty-icon"><i class="fa-solid fa-snowflake"></i></div>
+			<div class="empty-title">Stats are snowed in</div>
+			<div class="muted">Couldn't load stats right now. Try again in a minute.</div>
+		</div>
+
+		<div id="dash">
+			<div class="row g-3 mb-3">
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sTasters">–</div><div class="stat-label">Tasters</div></div></div>
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sStamps">–</div><div class="stat-label">Beers stamped</div></div></div>
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sFavs">–</div><div class="stat-label">Favorites</div></div></div>
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sAvg">–</div><div class="stat-label">Avg per taster</div></div></div>
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sCoverage">–</div><div class="stat-label">Of the lineup tried</div></div></div>
+				<div class="col-6 col-md-4 col-lg-2"><div class="panel h-100"><div class="stat-num" id="sActive">–</div><div class="stat-label">Active today</div></div></div>
+			</div>
+
+			<div class="row g-3 mb-3">
+				<div class="col-lg-6">
+					<div class="panel h-100">
+						<h2><i class="fa-solid fa-trophy me-2" style="color:var(--gold)"></i>Stamp leaderboard</h2>
+						<div id="leaders"></div>
+						<div class="muted small mt-3" id="myRank"></div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="panel h-100">
+						<h2><i class="fa-solid fa-star me-2" style="color:var(--gold)"></i>Crowd favorites</h2>
+						<ul class="top-list" id="topFav"></ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="row g-3">
+				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-stamp me-2" style="color:var(--berry)"></i>Most stamped</h2><ul class="top-list" id="topStamp"></ul></div></div>
+				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-gift me-2" style="color:#4fc38a"></i>Most wanted</h2><ul class="top-list" id="topWish"></ul></div></div>
+				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-industry me-2" style="color:var(--gold)"></i>Busiest breweries</h2><ul class="top-list" id="topBrewery"></ul></div></div>
+			</div>
+		</div>
+	</main>
+
+	<footer class="container pb-5 text-center site-footer">
+		Stats refresh every minute. Cheers! <i class="fa-solid fa-tree"></i>
+	</footer>
+
+	<script src="Scripts/beers.js"></script>
+	<script>
+		const $ = id => document.getElementById(id);
+		const BEERS = window.BEERS || [];
+		const beerById = new Map(BEERS.map(b => [b.id, b]));
+		const festKey = b => `${String(b.season).toLowerCase()}-${b.year}`;
+		const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+		const me = (document.cookie.split("; ").find(r => r.startsWith("beerfest_profileKey=")) || "").split("=")[1];
+		const myName = me ? decodeURIComponent(me).trim().toLowerCase() : "";
+		let data = null;
+
+		function populateFests() {
+			const fests = [...new Map(BEERS.map(b => [festKey(b), `${b.season} ${b.year}`]))]
+				.sort((a, b) => b[0].split("-")[1] - a[0].split("-")[1] || a[0].localeCompare(b[0]));
+			$("fest").innerHTML = fests.map(([k, label]) => `<option value="${k}">${esc(label)}</option>`).join("");
+		}
+
+		function list(el, rows, empty = "Nothing yet") {
+			el.innerHTML = rows.length ? rows.join("") : `<li class="muted">${empty}</li>`;
+		}
+
+		function topBeers(field, n = 8) {
+			const fest = $("fest").value;
+			return Object.entries(data.beers)
+				.filter(([id, c]) => c[field] > 0 && beerById.get(id) && festKey(beerById.get(id)) === fest)
+				.sort((a, b) => b[1][field] - a[1][field])
+				.slice(0, n)
+				.map(([id, c]) => { const b = beerById.get(id); return `<li><span>${esc(b.name)}<span class="who">${esc(b.brewery)} · ${esc(b.style)}</span></span><strong>${c[field]}</strong></li>`; });
+		}
+
+		function render() {
+			const fest = $("fest").value;
+			$("sub").textContent = $("fest").selectedOptions[0]?.textContent ?? "";
+			const lineup = BEERS.filter(b => festKey(b) === fest);
+
+			const people = data.people
+				.map(p => ({ name: p.name, updatedAt: p.updatedAt, ...(p.byFest[fest] || { s: 0, f: 0, w: 0 }) }))
+				.filter(p => p.s + p.f + p.w > 0);
+			const tasters = people.filter(p => p.s > 0);
+			const stamps = tasters.reduce((n, p) => n + p.s, 0);
+			const favs = people.reduce((n, p) => n + p.f, 0);
+			const tried = lineup.filter(b => data.beers[b.id]?.s > 0).length;
+			const dayAgo = Date.now() - 864e5;
+
+			$("sTasters").textContent = tasters.length;
+			$("sStamps").textContent = stamps;
+			$("sFavs").textContent = favs;
+			$("sAvg").textContent = tasters.length ? (stamps / tasters.length).toFixed(1) : "0";
+			$("sCoverage").textContent = lineup.length ? `${Math.round(tried / lineup.length * 100)}%` : "–";
+			$("sActive").textContent = people.filter(p => p.updatedAt && Date.parse(p.updatedAt) >= dayAgo).length;
+
+			// Leaderboard: most stamps, ties broken by favorites.
+			const ranked = tasters.sort((a, b) => b.s - a.s || b.f - a.f || a.name.localeCompare(b.name));
+			const top = ranked.slice(0, 10);
+			const max = top[0]?.s || 1;
+			$("leaders").innerHTML = top.length ? top.map((p, i) => `
+				<div class="leader${p.name === myName ? " me" : ""}">
+					<div class="rank">${i + 1}</div>
+					<div>
+						<div><span class="name">${esc(p.name)}</span>${p.name === myName ? ' <span class="muted small">(you)</span>' : ""}</div>
+						<div class="bar"><div style="width:${Math.round(p.s / max * 100)}%"></div></div>
+					</div>
+					<div class="score"><strong>${p.s}</strong><span>of ${lineup.length}</span></div>
+				</div>`).join("") : `<div class="muted">No stamps yet. Be the first!</div>`;
+
+			const myIdx = ranked.findIndex(p => p.name === myName);
+			$("myRank").textContent = myIdx >= 10 ? `You're #${myIdx + 1} with ${ranked[myIdx].s} stamps.` : (!myName ? "Save a profile on the passport page to join the leaderboard." : "");
+
+			list($("topFav"), topBeers("f", 10));
+			list($("topStamp"), topBeers("s"));
+			list($("topWish"), topBeers("w"));
+
+			const byBrewery = new Map();
+			for (const b of lineup) { const s = data.beers[b.id]?.s || 0; if (s) byBrewery.set(b.brewery, (byBrewery.get(b.brewery) || 0) + s); }
+			list($("topBrewery"), [...byBrewery].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([br, n]) => `<li><span>${esc(br)}</span><strong>${n}</strong></li>`));
+		}
+
+		async function load() {
+			try {
+				const res = await fetch("/.netlify/functions/stats");
+				const json = await res.json();
+				if (!res.ok || !json.ok) throw new Error();
+				data = json;
+				$("err").classList.add("d-none");
+				$("dash").classList.remove("d-none");
+				$("updated").textContent = `Updated ${new Date(json.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+				render();
+			} catch {
+				if (!data) { $("err").classList.remove("d-none"); $("dash").classList.add("d-none"); }
+			}
+		}
+
+		populateFests();
+		$("fest").addEventListener("change", () => data && render());
+		load();
+		setInterval(load, 60000);
+	</script>
+</body>
+
+</html>

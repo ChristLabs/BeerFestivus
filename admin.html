@@ -15,19 +15,6 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 	<link rel="stylesheet" href="Styles/beerFest.css" />
 	<style>
-		.panel {
-			background: var(--card);
-			border: 1px solid var(--card-border);
-			border-radius: var(--radius);
-			padding: 1.25rem;
-		}
-		.panel h2 {
-			font-family: "Fraunces", Georgia, serif;
-			font-size: 1.25rem;
-			margin-bottom: 1rem;
-		}
-		.stat-num { font-family: "Fraunces", Georgia, serif; font-size: 2rem; font-weight: 800; line-height: 1; }
-		.stat-label { color: var(--muted); font-size: .85rem; margin-top: .35rem; }
 		.table { --bs-table-bg: transparent; --bs-table-color: var(--snow); --bs-table-border-color: rgba(246, 241, 231, .1); margin: 0; }
 		.table thead th { color: var(--muted); font-weight: 500; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
 		.profile-row { cursor: pointer; }
@@ -41,10 +28,6 @@
 		.detail ul { padding-left: 1.1rem; margin: 0; font-size: .9rem; }
 		.detail li span { color: var(--muted); }
 		.form-control, .form-select { background-color: rgba(7, 26, 19, .7); border-color: rgba(246, 241, 231, .16); color: var(--snow); border-radius: 999px; }
-		.top-list { list-style: none; padding: 0; margin: 0; }
-		.top-list li { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid rgba(246, 241, 231, .08); }
-		.top-list li:last-child { border-bottom: 0; }
-		.top-list .who { color: var(--muted); font-size: .8rem; display: block; }
 	</style>
 </head>
 
@@ -76,35 +59,14 @@
 		</form>
 
 		<div id="dash" class="d-none">
-			<div class="row g-3 mb-3">
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sProfiles">0</div><div class="stat-label">Profiles</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sStamps">0</div><div class="stat-label">Stamps</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sFavs">0</div><div class="stat-label">Favorites</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sWish">0</div><div class="stat-label">Wishlisted</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sActive">0</div><div class="stat-label">Active in last 24 hours</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sAvg">0</div><div class="stat-label">Avg stamps per profile</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sCoverage">0%</div><div class="stat-label">Beers tried by someone</div></div></div>
-				<div class="col-6 col-md-3"><div class="panel"><div class="stat-num" id="sConvert">0%</div><div class="stat-label">Favorites rate (favorites ÷ stamps)</div></div></div>
-			</div>
-
 			<div class="d-flex gap-2 mb-3 flex-wrap">
 				<select class="form-select" id="fest" style="max-width: 220px;" aria-label="Festival"></select>
 				<input class="form-control" id="q" type="search" placeholder="Find a profile…" style="max-width: 280px;" aria-label="Find a profile" />
-			</div>
-
-			<div class="row g-3 mb-3">
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-star me-2" style="color:var(--gold)"></i>Most favorited</h2><ul class="top-list" id="topFav"></ul></div></div>
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-stamp me-2" style="color:var(--berry)"></i>Most stamped</h2><ul class="top-list" id="topStamp"></ul></div></div>
-				<div class="col-md-4"><div class="panel h-100"><h2><i class="fa-solid fa-gift me-2" style="color:#4fc38a"></i>Most wanted</h2><ul class="top-list" id="topWish"></ul></div></div>
-			</div>
-
-			<div class="row g-3 mb-3">
-				<div class="col-md-6"><div class="panel h-100"><h2><i class="fa-solid fa-industry me-2" style="color:var(--gold)"></i>Top breweries by stamps</h2><ul class="top-list" id="topBrewery"></ul></div></div>
-				<div class="col-md-6"><div class="panel h-100"><h2><i class="fa-solid fa-trophy me-2" style="color:var(--gold)"></i>Top tasters</h2><ul class="top-list" id="topTasters"></ul></div></div>
+				<a class="btn btn-festive-outline ms-auto" href="stats.html"><i class="fa-solid fa-trophy me-1"></i>Public stats</a>
 			</div>
 
 			<div class="panel">
-				<h2>Profiles</h2>
+				<h2>Profiles <span class="muted fs-6" id="pCount"></span></h2>
 				<div class="table-responsive">
 					<table class="table align-middle">
 						<thead>
@@ -155,15 +117,6 @@
 			return b ? `${esc(b.name)} <span>· ${esc(b.brewery)}</span>` : `${esc(id)} <span>· not in beer list</span>`;
 		}
 
-		function topList(field, el) {
-			const counts = new Map();
-			for (const p of profiles) for (const id of p[field]) if (inFest(id)) counts.set(id, (counts.get(id) || 0) + 1);
-			const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8);
-			el.innerHTML = top.length
-				? top.map(([id, n]) => { const b = beerById.get(id); return `<li><span>${esc(b?.name ?? id)}<span class="who">${esc(b?.brewery ?? "")}</span></span><strong>${n}</strong></li>`; }).join("")
-				: `<li class="muted">Nothing yet</li>`;
-		}
-
 		function render() {
 			const q = $("q").value.trim().toLowerCase();
 			const view = profiles.map(p => ({
@@ -171,32 +124,8 @@
 				w: p.wishlist.filter(inFest), s: p.stamped.filter(inFest), f: p.favorites.filter(inFest),
 			}));
 
-			$("sProfiles").textContent = profiles.length;
-			$("sStamps").textContent = view.reduce((n, p) => n + p.s.length, 0);
-			$("sFavs").textContent = view.reduce((n, p) => n + p.f.length, 0);
-			$("sWish").textContent = view.reduce((n, p) => n + p.w.length, 0);
 			$("sub").textContent = $("fest").selectedOptions[0]?.textContent ?? "All saved profiles";
-
-			const totalS = view.reduce((n, p) => n + p.s.length, 0);
-			const totalF = view.reduce((n, p) => n + p.f.length, 0);
-			const dayAgo = Date.now() - 864e5;
-			$("sActive").textContent = profiles.filter(p => p.updatedAt && Date.parse(p.updatedAt) >= dayAgo).length;
-			$("sAvg").textContent = profiles.length ? (totalS / profiles.length).toFixed(1) : "0";
-			const festBeers = (window.BEERS || []).filter(b => inFest(b.id));
-			const tried = new Set(view.flatMap(p => p.s));
-			$("sCoverage").textContent = festBeers.length ? `${Math.round(festBeers.filter(b => tried.has(b.id)).length / festBeers.length * 100)}%` : "—";
-			$("sConvert").textContent = totalS ? `${Math.round(totalF / totalS * 100)}%` : "—";
-
-			const byBrewery = new Map();
-			for (const p of view) for (const id of p.s) { const br = beerById.get(id)?.brewery; if (br) byBrewery.set(br, (byBrewery.get(br) || 0) + 1); }
-			const topB = [...byBrewery].sort((a, b) => b[1] - a[1]).slice(0, 8);
-			$("topBrewery").innerHTML = topB.length ? topB.map(([br, n]) => `<li><span>${esc(br)}</span><strong>${n}</strong></li>`).join("") : `<li class="muted">Nothing yet</li>`;
-			const tasters = view.filter(p => p.s.length).sort((a, b) => b.s.length - a.s.length).slice(0, 8);
-			$("topTasters").innerHTML = tasters.length ? tasters.map(p => `<li><span>${esc(p.name)}<span class="who">${p.f.length} favorites</span></span><strong>${p.s.length}</strong></li>`).join("") : `<li class="muted">Nothing yet</li>`;
-
-			topList("favorites", $("topFav"));
-			topList("stamped", $("topStamp"));
-			topList("wishlist", $("topWish"));
+			$("pCount").textContent = `(${profiles.length})`;
 
 			const shown = view.filter(p => !q || p.name.includes(q));
 			$("noRows").classList.toggle("d-none", shown.length > 0);
