@@ -12,7 +12,7 @@
 	--snow: #f6f1e7;
 	--snow-dim: #c9d4cc;
 	--muted: #93a99d;
-	--card: rgba(13, 42, 31, .78);
+	--card: #0f2c21;
 	--card-border: rgba(232, 184, 74, .18);
 	--radius: 16px;
 
@@ -24,12 +24,21 @@
 
 body {
 	min-height: 100vh;
+	background: var(--pine-900);
+	color: var(--snow);
+}
+/* Backdrop lives on its own fixed, composited layer so scrolling never repaints it. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 	background:
 		radial-gradient(1200px 600px at 10% -10%, rgba(200, 50, 60, .18), transparent 60%),
 		radial-gradient(900px 500px at 110% 10%, rgba(232, 184, 74, .10), transparent 60%),
 		linear-gradient(180deg, var(--pine-800) 0%, var(--pine-900) 55%);
-	background-attachment: fixed;
-	color: var(--snow);
+	transform: translateZ(0);
 }
 
 .muted { color: var(--muted); }
@@ -50,6 +59,7 @@ body {
 	background-size: 240px 220px;
 	animation: snowfall 22s linear infinite;
 	opacity: .55;
+	will-change: transform;
 }
 .snow::after {
 	content: "";
@@ -57,7 +67,6 @@ body {
 	background-size: 360px 300px;
 	animation-duration: 34s;
 	opacity: .7;
-	filter: blur(.5px);
 }
 @keyframes snowfall {
 	from { transform: translateY(0); }
@@ -85,10 +94,11 @@ main, header, footer { position: relative; z-index: 1; }
 	background-repeat: repeat-x;
 	position: relative;
 	animation: twinkle 3s ease-in-out infinite alternate;
+	will-change: opacity;
 }
 @keyframes twinkle {
-	from { filter: brightness(.85) drop-shadow(0 0 2px rgba(232, 184, 74, .3)); }
-	to { filter: brightness(1.2) drop-shadow(0 0 8px rgba(232, 184, 74, .7)); }
+	from { opacity: .7; }
+	to { opacity: 1; }
 }
 
 .brand {
@@ -150,7 +160,7 @@ main, header, footer { position: relative; z-index: 1; }
 	background: repeating-linear-gradient(-45deg, var(--berry) 0 10px, var(--snow) 10px 20px);
 	background-size: 28px 28px;
 	transition: width .5s ease;
-	animation: candy 1.2s linear infinite;
+	animation: candy 2.5s linear infinite;
 }
 @keyframes candy { to { background-position: 28px 0; } }
 
@@ -301,15 +311,14 @@ main, header, footer { position: relative; z-index: 1; }
 	border-radius: var(--radius);
 	background: var(--card);
 	border: 1px solid var(--card-border);
-	box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
-	backdrop-filter: blur(4px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
 	overflow: hidden;
 	transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 .beer:hover {
 	transform: translateY(-2px);
 	border-color: rgba(232, 184, 74, .45);
-	box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
 }
 .beer.is-wish { border-color: rgba(79, 195, 138, .5); }
 .beer.is-fav::before {
@@ -416,7 +425,6 @@ main, header, footer { position: relative; z-index: 1; }
 	letter-spacing: .08em;
 	text-transform: uppercase;
 	background: rgba(246, 241, 231, .04);
-	mix-blend-mode: screen;
 	pointer-events: none;
 	transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), opacity .2s;
 }
