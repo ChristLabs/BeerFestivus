@@ -21,6 +21,11 @@ function normalizeBoolMapKeys(obj) {
 	return out;
 }
 
+function normalizeOrder(list) {
+	if (!Array.isArray(list)) return [];
+	return [...new Set(list.map(x => String(x ?? "").trim()).filter(Boolean))].slice(0, 500);
+}
+
 export default async (request) => {
 	try {
 		if (request.method !== "POST") {
@@ -42,6 +47,7 @@ export default async (request) => {
 			favorites: normalizeBoolMapKeys(data.favorites),
 			drank: normalizeBoolMapKeys(data.drank),
 			wishlist: normalizeBoolMapKeys(data.wishlist),
+			wishlistOrder: normalizeOrder(data.wishlistOrder),
 			updatedAt: new Date().toISOString(),
 		};
 

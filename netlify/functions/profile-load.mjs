@@ -21,6 +21,11 @@ function normalizeBoolMapKeys(obj) {
 	return out;
 }
 
+function normalizeOrder(list) {
+	if (!Array.isArray(list)) return [];
+	return [...new Set(list.map(x => String(x ?? "").trim()).filter(Boolean))].slice(0, 500);
+}
+
 export default async (request) => {
 	try {
 		if (request.method !== "GET") {
@@ -45,7 +50,7 @@ export default async (request) => {
 				ok: true,
 				key,
 				found: false,
-				profile: { v: 2, favorites: {}, drank: {}, wishlist: {}, updatedAt: null },
+				profile: { v: 2, favorites: {}, drank: {}, wishlist: {}, wishlistOrder: [], updatedAt: null },
 				context: {
 					CONTEXT: process.env.CONTEXT,
 					DEPLOY_ID: process.env.DEPLOY_ID,
@@ -63,6 +68,7 @@ export default async (request) => {
 				favorites: normalizeBoolMapKeys(data.favorites),
 				drank: normalizeBoolMapKeys(data.drank),
 				wishlist: normalizeBoolMapKeys(data.wishlist),
+				wishlistOrder: normalizeOrder(data.wishlistOrder),
 				updatedAt: data.updatedAt ?? null,
 			},
 			context: {
