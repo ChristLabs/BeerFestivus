@@ -45,7 +45,7 @@ export default async (request) => {
 				ok: true,
 				key,
 				found: false,
-				profile: { v: 1, favorites: {}, drank: {}, updatedAt: null },
+				profile: { v: 2, favorites: {}, drank: {}, wishlist: {}, updatedAt: null },
 				context: {
 					CONTEXT: process.env.CONTEXT,
 					DEPLOY_ID: process.env.DEPLOY_ID,
@@ -59,9 +59,10 @@ export default async (request) => {
 			key,
 			found: true,
 			profile: {
-				v: 1,
+				v: 2,
 				favorites: normalizeBoolMapKeys(data.favorites),
 				drank: normalizeBoolMapKeys(data.drank),
+				wishlist: normalizeBoolMapKeys(data.wishlist),
 				updatedAt: data.updatedAt ?? null,
 			},
 			context: {

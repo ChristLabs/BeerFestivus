@@ -4,174 +4,135 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>Beer Fest</title>
+	<meta name="theme-color" content="#0d2a1f" />
+	<title>Beer Festivus</title>
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>" />
 
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-
-	<style>
-		body {
-			background: #0b0d10;
-		}
-
-		.card {
-			background: #12161c;
-			border-color: #263042;
-		}
-
-		.form-control,
-		.form-select {
-			background: #12161c;
-			border-color: #263042;
-		}
-
-		.muted {
-			color: #a6b1c2;
-		}
-
-		.btn-fav i {
-			pointer-events: none;
-		}
-
-		.btn-fav.on {
-			color: #fbbf24;
-			border-color: #fbbf24;
-		}
-
-		.btn-fav:hover {
-			background-color: rgba(251, 191, 36, 0.1);
-		}
-
-		.filter-badge {
-			display: inline-flex;
-			align-items: center;
-			gap: .4rem;
-		}
-
-		.filter-badge .btn-close {
-			filter: invert(1);
-			opacity: .85;
-		}
-
-		.filter-badge .btn-close:hover {
-			opacity: 1;
-		}
-
-		/* Tag pills */
-		.tag-pill {
-			border: 1px solid #263042;
-			background: #12161c;
-			cursor: pointer;
-			user-select: none;
-		}
-
-		.tag-pill:hover {
-			border-color: #7dd3fc;
-		}
-	</style>
+	<link rel="stylesheet" href="Styles/beerFest.css" />
 </head>
 
 <body>
-	<nav class="navbar navbar-expand-lg border-bottom" style="border-color:#263042!important;">
-		<div class="container">
-			<a class="navbar-brand fw-bold" href="#">Beer Fest</a>
+	<div class="snow" aria-hidden="true"></div>
 
-			<div class="d-flex gap-2 align-items-center ms-auto">
-				<span class="muted small" id="activeProfileLabel">No profile</span>
+	<header class="hero">
+		<div class="lights" aria-hidden="true"></div>
+		<div class="container hero-inner">
+			<div class="d-flex align-items-center justify-content-between gap-3">
+				<a class="brand" href="#">
+					<span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-beer-mug-empty"></i></span>
+					<span>
+						<span class="brand-title">Beer Festivus</span>
+						<span class="brand-sub" id="heroSub">Winter tasting passport</span>
+					</span>
+				</a>
 
-				<div class="dropdown">
-					<button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown"
-						aria-expanded="false">
-						Profile
-					</button>
-					<ul class="dropdown-menu dropdown-menu-end">
-						<li><button class="dropdown-item" id="btnSave">Save</button></li>
-						<li><button class="dropdown-item" id="btnSync">Sync</button></li>
-						<li>
-							<hr class="dropdown-divider">
-						</li>
-						<li><button class="dropdown-item text-danger" id="btnClearProfile">Clear active profile</button>
-						</li>
-					</ul>
+				<div class="d-flex gap-2 align-items-center">
+					<span class="profile-label" id="activeProfileLabel">No profile</span>
+					<div class="dropdown">
+						<button class="btn btn-festive-outline dropdown-toggle" type="button" data-bs-toggle="dropdown"
+							aria-expanded="false">
+							<i class="fa-solid fa-user"></i><span class="d-none d-sm-inline ms-1">Profile</span>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end">
+							<li><button class="dropdown-item" id="btnSave"><i class="fa-solid fa-floppy-disk fa-fw me-2"></i>Save to profile</button></li>
+							<li><button class="dropdown-item" id="btnSync"><i class="fa-solid fa-rotate fa-fw me-2"></i>Load a profile</button></li>
+							<li><hr class="dropdown-divider"></li>
+							<li><button class="dropdown-item text-danger" id="btnClearProfile"><i class="fa-solid fa-right-from-bracket fa-fw me-2"></i>Sign out of profile</button></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="progress-wrap mt-4">
+				<div class="d-flex justify-content-between align-items-baseline mb-2">
+					<span class="progress-title">Your passport</span>
+					<span class="progress-count"><strong id="statStampedOf">0</strong> of <span id="statTotal">0</span> stamped</span>
+				</div>
+				<div class="candy-bar" role="progressbar" aria-label="Beers stamped" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+					<div class="candy-fill" id="progressFill"></div>
 				</div>
 			</div>
 		</div>
-	</nav>
+	</header>
 
 	<main class="container py-4">
-		<div class="row g-3 mb-2 align-items-end">
-			<div class="col-md-6">
-				<label class="form-label">Keyword search</label>
-				<input class="form-control" id="q" placeholder="Brewery, description, year, season, tags..." />
+		<div class="toolbar">
+			<div class="search">
+				<i class="fa-solid fa-magnifying-glass"></i>
+				<input class="form-control" id="q" type="search" placeholder="Search beer, brewery, style…" aria-label="Search" />
 			</div>
-
-			<div class="col-md-2">
-				<label class="form-label">Year</label>
-				<select class="form-select" id="year"></select>
-			</div>
-
-			<div class="col-md-2">
-				<label class="form-label">Season</label>
-				<select class="form-select" id="season"></select>
-			</div>
-
-			<div class="col-md-2 d-flex justify-content-end">
-				<button class="btn btn-outline-secondary" id="btnResetFilters" style="height: 38px;">Clear</button>
-			</div>
+			<select class="form-select" id="year" aria-label="Year"></select>
+			<select class="form-select" id="season" aria-label="Season"></select>
+			<select class="form-select" id="sort" aria-label="Sort">
+				<option value="brewery">Sort: Brewery</option>
+				<option value="name">Sort: Beer name</option>
+				<option value="abv-desc">Sort: ABV high → low</option>
+				<option value="abv-asc">Sort: ABV low → high</option>
+			</select>
+			<button class="btn btn-festive-ghost" id="btnResetFilters" type="button">Clear</button>
 		</div>
 
-		<!-- Active filter badges -->
-		<div class="mb-3">
-			<div id="activeFilters" class="d-flex flex-wrap gap-2"></div>
+		<div class="views" role="tablist" aria-label="Show">
+			<button type="button" class="view on" data-view="all" role="tab" aria-selected="true">
+				<i class="fa-solid fa-list"></i> All <span class="count" id="countAll">0</span>
+			</button>
+			<button type="button" class="view" data-view="wishlist" role="tab" aria-selected="false">
+				<i class="fa-solid fa-gift"></i> Wishlist <span class="count" id="countWishlist">0</span>
+			</button>
+			<button type="button" class="view" data-view="stamped" role="tab" aria-selected="false">
+				<i class="fa-solid fa-stamp"></i> Stamped <span class="count" id="countStamped">0</span>
+			</button>
+			<button type="button" class="view" data-view="favorites" role="tab" aria-selected="false">
+				<i class="fa-solid fa-star"></i> Favorites <span class="count" id="countFav">0</span>
+			</button>
 		</div>
 
-		<div class="d-flex gap-3 align-items-center mb-3">
-			<div class="form-check">
-				<input class="form-check-input" type="checkbox" id="onlyFav">
-				<label class="form-check-label" for="onlyFav">Favorites</label>
-			</div>
-			<div class="form-check">
-				<input class="form-check-input" type="checkbox" id="onlyDrank">
-				<label class="form-check-label" for="onlyDrank">Drank</label>
-			</div>
-		</div>
-
-		<div class="d-flex gap-3 mb-3">
-			<div class="card p-3 flex-fill">
-				<div class="fw-bold fs-4" id="statShown">0</div>
-				<div class="muted small">Shown</div>
-			</div>
-			<div class="card p-3 flex-fill">
-				<div class="fw-bold fs-4" id="statFav">0</div>
-				<div class="muted small">Favorites</div>
-			</div>
-			<div class="card p-3 flex-fill">
-				<div class="fw-bold fs-4" id="statDrank">0</div>
-				<div class="muted small">Drank</div>
-			</div>
-		</div>
+		<div id="activeFilters" class="d-flex flex-wrap gap-2 mb-3"></div>
 
 		<div class="row g-3" id="list"></div>
+
+		<div class="empty d-none" id="empty">
+			<div class="empty-icon"><i class="fa-solid fa-snowflake"></i></div>
+			<div class="empty-title" id="emptyTitle">Nothing here yet</div>
+			<div class="empty-text" id="emptyText"></div>
+		</div>
 	</main>
+
+	<footer class="container pb-5 text-center site-footer">
+		Cheers, and happy Festivus! <i class="fa-solid fa-tree"></i>
+	</footer>
+
+	<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+		<div class="toast festive-toast align-items-center border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body" id="toastText"></div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
 
 	<!-- Save Modal (only shown if no active profile) -->
 	<div class="modal fade" id="saveModal" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog">
+		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title">Save preferences</h5>
+					<h5 class="modal-title">Save your passport</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 				</div>
 				<div class="modal-body">
-					<p class="muted mb-2">Enter a profile key (name). This is how you'll load your prefs later.</p>
-					<label class="form-label">Key (Name)</label>
+					<p class="muted mb-2">Pick a profile name. Use the same name on another device to load your wishlist, stamps and favorites.</p>
+					<label class="form-label" for="saveKey">Profile name</label>
 					<input class="form-control" id="saveKey" placeholder="Name" />
-					<div class="form-text">Case-insensitive.</div>
+					<div class="form-text">Not case-sensitive.</div>
 				</div>
 				<div class="modal-footer">
-					<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-					<button class="btn btn-primary" id="saveModalConfirm">Save</button>
+					<button class="btn btn-festive-ghost" data-bs-dismiss="modal">Cancel</button>
+					<button class="btn btn-festive" id="saveModalConfirm">Save</button>
 				</div>
 			</div>
 		</div>
@@ -179,51 +140,51 @@
 
 	<!-- Sync Modal -->
 	<div class="modal fade" id="syncModal" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog">
+		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title">Sync profile</h5>
+					<h5 class="modal-title">Load a profile</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 				</div>
 				<div class="modal-body">
-					<p class="muted mb-2">Enter a profile key (name) to load preferences from Netlify</p>
-					<label class="form-label">Name</label>
+					<p class="muted mb-2">Enter the profile name you saved with.</p>
+					<label class="form-label" for="syncKey">Profile name</label>
 					<input class="form-control" id="syncKey" placeholder="Name" />
 				</div>
 				<div class="modal-footer">
-					<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-					<button class="btn btn-primary" id="syncModalConfirm">Sync</button>
+					<button class="btn btn-festive-ghost" data-bs-dismiss="modal">Cancel</button>
+					<button class="btn btn-festive" id="syncModalConfirm">Load</button>
 				</div>
 			</div>
 		</div>
 	</div>
 
 	<template id="beerTpl">
-		<div class="col-md-4">
-			<div class="card h-100">
-				<div class="card-body d-flex flex-column gap-2">
-					<div class="d-flex justify-content-between align-items-start">
-						<div>
-							<div class="fw-semibold beer-name"></div>
-							<div class="brewery muted small"></div>
-							<div class="style text-info small"></div>
-							<div class="muted small meta"></div>
-							<div class="muted small abv"></div>
-						</div>
-						<button class="btn btn-sm btn-outline-warning btn-fav" type="button" title="Favorite"><i class="fa-regular fa-star"></i></button>
-
-					</div>
-
-					<div class="desc"></div>
-
-					<div class="d-flex flex-wrap gap-2 tagsRow"></div>
-
-					<div class="mt-auto form-check">
-						<input class="form-check-input chk-drank" type="checkbox">
-						<label class="form-check-label">Drank</label>
+		<div class="col-sm-6 col-lg-4">
+			<article class="beer">
+				<div class="stamp-mark" aria-hidden="true">Tried!</div>
+				<div class="beer-head">
+					<div class="beer-brewery"></div>
+					<h3 class="beer-name"></h3>
+					<div class="beer-chips">
+						<span class="chip chip-style"></span>
+						<span class="chip chip-abv"></span>
 					</div>
 				</div>
-			</div>
+				<p class="beer-desc"></p>
+				<div class="d-flex flex-wrap gap-2 tagsRow"></div>
+				<div class="beer-actions">
+					<button type="button" class="act act-wish" aria-pressed="false">
+						<i class="fa-solid fa-gift"></i><span>Wishlist</span>
+					</button>
+					<button type="button" class="act act-stamp" aria-pressed="false">
+						<i class="fa-solid fa-stamp"></i><span>Stamp</span>
+					</button>
+					<button type="button" class="act act-fav" aria-pressed="false">
+						<i class="fa-regular fa-star"></i><span>Favorite</span>
+					</button>
+				</div>
+			</article>
 		</div>
 	</template>
 

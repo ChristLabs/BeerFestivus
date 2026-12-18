@@ -38,9 +38,10 @@ export default async (request) => {
 
 		// normalize payload
 		const payload = {
-			v: 1,
+			v: 2,
 			favorites: normalizeBoolMapKeys(data.favorites),
 			drank: normalizeBoolMapKeys(data.drank),
+			wishlist: normalizeBoolMapKeys(data.wishlist),
 			updatedAt: new Date().toISOString(),
 		};
 
