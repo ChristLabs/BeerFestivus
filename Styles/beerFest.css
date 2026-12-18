@@ -525,3 +525,34 @@ main, header, footer { position: relative; z-index: 1; }
 	.stat-tiles .stat-num { font-size: 1.35rem; }
 	.stat-tiles .stat-label { font-size: .72rem; }
 }
+
+/* brewery groups */
+.brewery-group { margin-bottom: 1rem; }
+.grp-head {
+	width: 100%;
+	display: flex;
+	align-items: baseline;
+	gap: .75rem;
+	padding: .7rem 1rem;
+	margin-bottom: .75rem;
+	border-radius: 14px;
+	border: 1px solid var(--card-border);
+	background: rgba(7, 26, 19, .55);
+	color: var(--snow);
+	text-align: left;
+	transition: border-color .15s, background .15s;
+}
+.grp-head:hover { border-color: rgba(232, 184, 74, .45); background: rgba(13, 42, 31, .8); }
+.grp-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; }
+.grp-sub { color: var(--muted); font-size: .85rem; }
+.grp-chev { margin-left: auto; align-self: center; color: var(--gold); transition: transform .2s ease; }
+.brewery-group.collapsed .grp-chev { transform: rotate(-90deg); }
+.brewery-group.collapsed .grp-body { display: none; }
+.brewery-group.collapsed .grp-head { margin-bottom: 0; }
+#list.grouped .beer-brewery { display: none; }
+#list.grouped .beer-name { margin-top: 0; }
+.group-tools { display: flex; gap: .4rem; }
+@media (max-width: 575.98px) {
+	.grp-title { font-size: 1.05rem; }
+	.group-tools .btn { font-size: .78rem; }
+}

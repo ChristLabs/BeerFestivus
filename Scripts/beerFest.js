@@ -52,6 +52,7 @@ const el = {
 	progressFill: $("progressFill"),
 
 	list: $("list"),
+	groupTools: $("groupTools"),
 	tpl: $("beerTpl"),
 	empty: $("empty"),
 	emptyTitle: $("emptyTitle"),
@@ -274,46 +275,115 @@ function onAction(beer, card, action) {
 	// In a filtered view the card may no longer belong; otherwise update in place
 	// so the grid doesn't jump around.
 	if (view !== "all" && !viewFilters[view](beer)) applyFilters();
-	else { paintCard(card, beer); updateCounts(); }
+	else { paintCard(card, beer); updateCounts(); refreshGroupHeader(beer.brewery); }
+}
+
+function buildCard(beer) {
+	const node = el.tpl.content.cloneNode(true);
+	const card = node.querySelector(".beer");
+
+	card.querySelector(".beer-name").textContent = beer.name;
+	card.querySelector(".beer-brewery").textContent = beer.brewery;
+	card.querySelector(".chip-style").textContent = beer.style;
+	card.querySelector(".chip-abv").textContent = beer.abv == null || Number.isNaN(beer.abv) ? "" : `${beer.abv.toFixed(1)}% ABV`;
+	const desc = card.querySelector(".beer-desc");
+	desc.textContent = beer.description;
+	desc.title = "Show more";
+	desc.addEventListener("click", () => desc.classList.toggle("open"));
+
+	const tagsRow = card.querySelector(".tagsRow");
+	for (const t of beer.tags) {
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "badge rounded-pill tag-pill";
+		btn.textContent = t;
+		btn.title = "Add tag to search";
+		btn.addEventListener("click", () => addTagToSearch(t));
+		tagsRow.appendChild(btn);
+	}
+
+	card.querySelector(".act-wish").addEventListener("click", () => onAction(beer, card, "wish"));
+	card.querySelector(".act-stamp").addEventListener("click", () => onAction(beer, card, "stamp"));
+	card.querySelector(".act-fav").addEventListener("click", () => onAction(beer, card, "fav"));
+	for (const [cls, verb] of [[".act-wish", "Wishlist"], [".act-stamp", "Stamp"], [".act-fav", "Favorite"]]) {
+		card.querySelector(cls).setAttribute("aria-label", `${verb} ${beer.name}`);
+	}
+
+	paintCard(card, beer);
+	return node;
+}
+
+// ---- brewery groups (collapsible) ----
+const COLLAPSE_KEY = "beerfest_collapsed";
+let collapsed = new Set();
+try { collapsed = new Set(JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "[]")); } catch { /* ignore */ }
+function saveCollapsed() {
+	try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify([...collapsed])); } catch { /* private mode */ }
+}
+
+function groupSummary(beers) {
+	const stamped = beers.filter(b => isStamped(b.id)).length;
+	const n = beers.length;
+	return `${n} beer${n === 1 ? "" : "s"}${stamped ? ` · ${stamped} stamped` : ""}`;
+}
+
+function refreshGroupHeader(brewery) {
+	const sec = el.list.querySelector(`.brewery-group[data-brewery="${CSS.escape(brewery)}"]`);
+	if (sec) sec.querySelector(".grp-sub").textContent = groupSummary(sec._beers);
+}
+
+function setGroupOpen(sec, open) {
+	sec.classList.toggle("collapsed", !open);
+	sec.querySelector(".grp-head").setAttribute("aria-expanded", String(open));
 }
 
 function render(list) {
 	el.list.innerHTML = "";
 	const frag = document.createDocumentFragment();
+	const grouped = el.sort.value === "brewery";
+	const searching = !!(el.q.value || "").trim();
+	el.list.classList.toggle("grouped", grouped);
+	el.groupTools.classList.toggle("d-none", !grouped || list.length === 0);
 
-	for (const beer of list) {
-		const node = el.tpl.content.cloneNode(true);
-		const card = node.querySelector(".beer");
-
-		card.querySelector(".beer-name").textContent = beer.name;
-		card.querySelector(".beer-brewery").textContent = beer.brewery;
-		card.querySelector(".chip-style").textContent = beer.style;
-		card.querySelector(".chip-abv").textContent = beer.abv == null || Number.isNaN(beer.abv) ? "" : `${beer.abv.toFixed(1)}% ABV`;
-		const desc = card.querySelector(".beer-desc");
-		desc.textContent = beer.description;
-		desc.title = "Show more";
-		desc.addEventListener("click", () => desc.classList.toggle("open"));
-
-		const tagsRow = card.querySelector(".tagsRow");
-		for (const t of beer.tags) {
-			const btn = document.createElement("button");
-			btn.type = "button";
-			btn.className = "badge rounded-pill tag-pill";
-			btn.textContent = t;
-			btn.title = "Add tag to search";
-			btn.addEventListener("click", () => addTagToSearch(t));
-			tagsRow.appendChild(btn);
+	if (!grouped) {
+		const row = document.createElement("div");
+		row.className = "row g-3";
+		for (const beer of list) row.appendChild(buildCard(beer));
+		frag.appendChild(row);
+	} else {
+		const groups = new Map();
+		for (const beer of list) {
+			if (!groups.has(beer.brewery)) groups.set(beer.brewery, []);
+			groups.get(beer.brewery).push(beer);
 		}
+		for (const [brewery, beers] of groups) {
+			const sec = document.createElement("section");
+			sec.className = "brewery-group";
+			sec.dataset.brewery = brewery;
+			sec._beers = beers;
 
-		card.querySelector(".act-wish").addEventListener("click", () => onAction(beer, card, "wish"));
-		card.querySelector(".act-stamp").addEventListener("click", () => onAction(beer, card, "stamp"));
-		card.querySelector(".act-fav").addEventListener("click", () => onAction(beer, card, "fav"));
-		for (const [cls, verb] of [[".act-wish", "Wishlist"], [".act-stamp", "Stamp"], [".act-fav", "Favorite"]]) {
-			card.querySelector(cls).setAttribute("aria-label", `${verb} ${beer.name}`);
+			const head = document.createElement("button");
+			head.type = "button";
+			head.className = "grp-head";
+			head.innerHTML = '<span class="grp-title"></span><span class="grp-sub"></span><i class="fa-solid fa-chevron-down grp-chev" aria-hidden="true"></i>';
+			head.querySelector(".grp-title").textContent = brewery;
+			head.querySelector(".grp-sub").textContent = groupSummary(beers);
+			head.addEventListener("click", () => {
+				const open = sec.classList.contains("collapsed");
+				setGroupOpen(sec, open);
+				if (open) collapsed.delete(brewery); else collapsed.add(brewery);
+				saveCollapsed();
+			});
+
+			const row = document.createElement("div");
+			row.className = "row g-3 grp-body";
+			for (const beer of beers) row.appendChild(buildCard(beer));
+
+			sec.append(head, row);
+			// While searching, show every match even in collapsed breweries.
+			setGroupOpen(sec, searching || !collapsed.has(brewery));
+			frag.appendChild(sec);
 		}
-
-		paintCard(card, beer);
-		frag.appendChild(node);
 	}
 	el.list.appendChild(frag);
 
@@ -405,6 +475,19 @@ function wireEvents() {
 	el.q.addEventListener("input", applyFilters);
 	for (const ctl of [el.year, el.season, el.sort]) ctl.addEventListener("change", applyFilters);
 	for (const btn of el.views) btn.addEventListener("click", () => setView(btn.dataset.view));
+
+	$("btnExpandAll").addEventListener("click", () => {
+		collapsed.clear();
+		saveCollapsed();
+		for (const sec of el.list.querySelectorAll(".brewery-group")) setGroupOpen(sec, true);
+	});
+	$("btnCollapseAll").addEventListener("click", () => {
+		for (const sec of el.list.querySelectorAll(".brewery-group")) {
+			collapsed.add(sec.dataset.brewery);
+			setGroupOpen(sec, false);
+		}
+		saveCollapsed();
+	});
 
 	el.btnResetFilters.addEventListener("click", () => {
 		el.q.value = "";
