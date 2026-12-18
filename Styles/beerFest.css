@@ -518,3 +518,10 @@ main, header, footer { position: relative; z-index: 1; }
 .help-tip { display: flex; gap: .75rem; padding: .8rem 1rem; border-radius: 12px; background: rgba(7, 26, 19, .6); border: 1px dashed rgba(232, 184, 74, .35); color: var(--snow-dim); font-size: .9rem; }
 .help-tip i { color: var(--gold); margin-top: .2rem; }
 .help-tip a { color: var(--gold); }
+@media (max-width: 575.98px) {
+	.seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; border-radius: 14px; }
+	.seg button { padding: .45rem .25rem; font-size: .8rem; border-radius: 10px; }
+	.stat-tiles .panel { padding: .75rem; }
+	.stat-tiles .stat-num { font-size: 1.35rem; }
+	.stat-tiles .stat-label { font-size: .72rem; }
+}
