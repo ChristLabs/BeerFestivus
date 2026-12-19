@@ -389,14 +389,20 @@ const POURING_MINUTES = 20; // how long a pour shows as "Pouring now"
 // Always show festival-local time, even on a phone set to another time zone.
 const fmtTime = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: window.TIMED_POUR_FESTIVAL?.timeZone });
 
+const ALERT_MINUTES = 10; // pop-up this long before a wishlisted pour
+
+// Countdown like "1:12:05" or "9:42".
+function fmtCountdown(ms) {
+	const t = Math.max(0, Math.ceil(ms / 1000));
+	const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+	const pad = n => String(n).padStart(2, "0");
+	return h ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`;
+}
+
 function pourStatus(at, now) {
-	const mins = Math.round((at - now) / 60000);
-	if (mins > 0) {
-		if (mins < 60) return { cls: "soon", text: `in ${mins} min` };
-		const h = Math.floor(mins / 60), m = mins % 60;
-		return { cls: "later", text: `in ${h}h${m ? ` ${m}m` : ""}` };
-	}
-	if (-mins < POURING_MINUTES) return { cls: "now", text: "Pouring now" };
+	const ms = at - now;
+	if (ms > 0) return { cls: ms <= 60 * 60000 ? "soon" : "later", text: `in ${fmtCountdown(ms)}` };
+	if (-ms < POURING_MINUTES * 60000) return { cls: "now", text: "Pouring now" };
 	return { cls: "past", text: "Tapped" };
 }
 
@@ -416,7 +422,10 @@ function timedRow(pour, beer, status, isNext) {
 	li.querySelector(".timed-time").textContent = fmtTime(pour.at);
 	li.querySelector(".timed-name").textContent = beer.name;
 	li.querySelector(".timed-meta").textContent = [beer.brewery, beer.abv != null ? `${beer.abv.toFixed(1)}%` : "", pour.note].filter(Boolean).join(" · ");
-	li.querySelector(".timed-status").textContent = status.text;
+	const st = li.querySelector(".timed-status");
+	st.textContent = status.text;
+	st.dataset.at = String(pour.at.getTime());
+	st.dataset.cls = status.cls;
 
 	const wish = li.querySelector(".wish"), stamp = li.querySelector(".stamp");
 	wish.setAttribute("aria-pressed", String(isWish(beer.id)));
@@ -446,7 +455,59 @@ function timedAction(beer, action) {
 	applyFilters();
 }
 
-const alerted = new Set();
+// ---- pop-up for wishlisted pours that are about to start ----
+const ALERTED_KEY = "beerfest_pour_alerts";
+let alerted = new Set();
+try { alerted = new Set(JSON.parse(localStorage.getItem(ALERTED_KEY) || "[]")); } catch { /* ignore */ }
+let pourModal = null, alertOpen = null;
+
+function checkPourAlerts(now) {
+	if (alertOpen) return;
+	const inFest = new Map(festivalBeers().map(b => [b.id, b]));
+	for (const pour of window.TIMED_POUR_LIST || []) {
+		const beer = inFest.get(pour.id);
+		const ms = pour.at - now;
+		const k = `${pour.id}@${pour.at.getTime()}`;
+		if (!beer || !isWish(beer.id) || alerted.has(k)) continue;
+		if (ms > ALERT_MINUTES * 60000 || ms < -POURING_MINUTES * 60000) continue;
+		alerted.add(k);
+		try { localStorage.setItem(ALERTED_KEY, JSON.stringify([...alerted])); } catch { /* private mode */ }
+		showPourAlert(pour, beer);
+		return;
+	}
+}
+
+function showPourAlert(pour, beer) {
+	pourModal ??= new bootstrap.Modal($("pourAlertModal"));
+	alertOpen = { pour, beer };
+	$("pourAlertName").textContent = beer.name;
+	$("pourAlertMeta").textContent = [beer.brewery, pour.note].filter(Boolean).join(" · ");
+	$("pourAlertTime").textContent = fmtTime(pour.at);
+	tickPourAlert(new Date());
+	try { navigator.vibrate?.([200, 100, 200]); } catch { /* unsupported */ }
+	pourModal.show();
+}
+
+function tickPourAlert(now) {
+	if (!alertOpen) return;
+	const ms = alertOpen.pour.at - now;
+	$("pourAlertTitle").textContent = ms > 0 ? "Timed pour coming up!" : "Timed pour is pouring now!";
+	$("pourAlertCountdown").textContent = ms > 0 ? fmtCountdown(ms) : "Now";
+}
+
+// Every second: tick the countdowns, re-render when a pour changes state.
+function tickTimed() {
+	const now = new Date();
+	let changed = false;
+	for (const st of document.querySelectorAll("#timedPours .timed-status[data-at]")) {
+		const status = pourStatus(new Date(Number(st.dataset.at)), now);
+		if (status.cls !== st.dataset.cls) { changed = true; break; }
+		st.textContent = status.text;
+	}
+	if (changed) renderTimed();
+	tickPourAlert(now);
+	checkPourAlerts(now);
+}
 function renderTimed() {
 	const sec = $("timedPours");
 	const inFest = new Map(festivalBeers().map(b => [b.id, b]));
@@ -471,13 +532,6 @@ function renderTimed() {
 		if (isNext) nextMarked = true;
 		up.appendChild(timedRow(pour, beer, status, isNext));
 
-		// Heads-up while the page is open: a wishlisted pour is about to start.
-		const mins = (pour.at - now) / 60000;
-		const k = `${pour.id}@${pour.at.getTime()}`;
-		if (mins > 0 && mins <= 10 && isWish(beer.id) && !alerted.has(k)) {
-			alerted.add(k);
-			notify(`⏰ ${beer.name} pours at ${fmtTime(pour.at)}. Head to ${beer.brewery}!`);
-		}
 	}
 	if (!up.children.length) {
 		const li = document.createElement("li");
@@ -591,7 +645,17 @@ function main() {
 	populateFilters();
 	showProfileLabel();
 	applyFilters();
-	setInterval(renderTimed, 30000);
+	$("pourAlertModal").addEventListener("hidden.bs.modal", () => { alertOpen = null; });
+	$("pourAlertFind").addEventListener("click", () => {
+		const beer = alertOpen?.beer;
+		pourModal.hide();
+		if (!beer) return;
+		el.q.value = beer.name;
+		setView("all");
+		el.list.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+	tickTimed();
+	setInterval(tickTimed, 1000);
 
 	// Server sync only works on Netlify (functions available). Locally it fails
 	// quietly and the localStorage copy is used.

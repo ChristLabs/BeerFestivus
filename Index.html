@@ -79,7 +79,7 @@
 				<span class="timed-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
 				<div class="flex-grow-1">
 					<h2 class="timed-title" id="timedTitle">Timed pours</h2>
-					<div class="timed-sub">Limited kegs, tapped at set times. Get in line early.</div>
+					<div class="timed-sub">Limited kegs, tapped at set times (Pacific). Get in line early.</div>
 				</div>
 			</div>
 			<ol class="timed-list" id="timedUpcoming"></ol>
@@ -180,6 +180,29 @@
 				</div>
 				<div class="modal-footer border-0 pt-0">
 					<button class="btn btn-festive w-100" data-bs-dismiss="modal">Let's drink!</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Wishlisted timed pour is about to start -->
+	<div class="modal fade" id="pourAlertModal" tabindex="-1" aria-labelledby="pourAlertTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-sm">
+			<div class="modal-content help pour-alert">
+				<div class="modal-header border-0 pb-0">
+					<h5 class="modal-title" id="pourAlertTitle">Timed pour coming up!</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body text-center">
+					<div class="pour-alert-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></div>
+					<div class="pour-alert-name" id="pourAlertName"></div>
+					<div class="pour-alert-meta" id="pourAlertMeta"></div>
+					<div class="pour-alert-countdown" id="pourAlertCountdown" aria-live="off"></div>
+					<div class="pour-alert-when">Pours at <strong id="pourAlertTime"></strong> · it's on your wishlist</div>
+				</div>
+				<div class="modal-footer border-0 pt-0 flex-nowrap">
+					<button class="btn btn-festive-ghost w-100" type="button" data-bs-dismiss="modal">Got it</button>
+					<button class="btn btn-festive w-100" type="button" id="pourAlertFind"><i class="fa-solid fa-magnifying-glass me-1"></i>Find it</button>
 				</div>
 			</div>
 		</div>

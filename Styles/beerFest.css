@@ -338,6 +338,18 @@ header.hero { z-index: 10; }
 	.timed-status { grid-column: 2; grid-row: 2; justify-self: start; }
 	.timed-acts { grid-column: 3; grid-row: 1 / span 2; }
 }
+.timed-status { font-variant-numeric: tabular-nums; }
+.pour-alert { border-color: rgba(232, 184, 74, .6); }
+.pour-alert-icon {
+	width: 3.2rem; height: 3.2rem; margin: 0 auto .6rem;
+	display: grid; place-items: center; border-radius: 50%;
+	background: var(--gold); color: var(--pine-900); font-size: 1.5rem;
+	animation: timed-pulse 1.6s ease-in-out infinite;
+}
+.pour-alert-name { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.35rem; color: var(--snow); line-height: 1.2; }
+.pour-alert-meta { color: var(--snow-dim); font-size: .88rem; margin-top: .2rem; }
+.pour-alert-countdown { font-size: 2.4rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; margin: .5rem 0 .1rem; }
+.pour-alert-when { color: var(--muted); font-size: .85rem; }
 .chip-timed { background: var(--gold-soft); border-color: rgba(232, 184, 74, .45); color: var(--gold); }
 .beer.is-timed { border-color: rgba(232, 184, 74, .45); }
 
