@@ -74,6 +74,21 @@
 	</header>
 
 	<main class="container py-4">
+		<section class="timed d-none" id="timedPours" aria-labelledby="timedTitle">
+			<div class="timed-head">
+				<span class="timed-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+				<div class="flex-grow-1">
+					<h2 class="timed-title" id="timedTitle">Timed pours</h2>
+					<div class="timed-sub">Limited kegs, tapped at set times. Get in line early.</div>
+				</div>
+			</div>
+			<ol class="timed-list" id="timedUpcoming"></ol>
+			<details class="timed-past d-none" id="timedPastWrap">
+				<summary>Already tapped <span class="count" id="timedPastCount">0</span></summary>
+				<ol class="timed-list" id="timedPast"></ol>
+			</details>
+		</section>
+
 		<div class="toolbar">
 			<div class="search">
 				<i class="fa-solid fa-magnifying-glass"></i>
@@ -201,6 +216,7 @@
 					<div class="beer-chips">
 						<span class="chip chip-style"></span>
 						<span class="chip chip-abv"></span>
+						<span class="chip chip-timed"></span>
 					</div>
 				</div>
 				<p class="beer-desc"></p>
@@ -222,6 +238,7 @@
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="Scripts/beers.js"></script>
+	<script src="Scripts/timed-pours.js"></script>
 	<script src="Scripts/store.js"></script>
 	<script src="Scripts/beerFest.js"></script>
 </body>

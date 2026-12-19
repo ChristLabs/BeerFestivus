@@ -53,7 +53,8 @@ function persist() {
 
 // ---- rendering ----
 function beerMeta(b) {
-	return [b.brewery, b.style, b.abv != null ? `${Number(b.abv).toFixed(1)}%` : ""].filter(Boolean).join(" · ");
+	const timed = (b.timedPours || []).map(t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: window.TIMED_POUR_FESTIVAL?.timeZone }));
+	return [timed.length ? `⏰ Timed pour ${timed.join(", ")}` : "", b.brewery, b.style, b.abv != null ? `${Number(b.abv).toFixed(1)}%` : ""].filter(Boolean).join(" · ");
 }
 
 function itemHtml(b, i, done) {

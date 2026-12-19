@@ -230,6 +230,12 @@ function buildCard(beer) {
 	card.querySelector(".beer-brewery").textContent = beer.brewery;
 	card.querySelector(".chip-style").textContent = beer.style;
 	card.querySelector(".chip-abv").textContent = beer.abv == null || Number.isNaN(beer.abv) ? "" : `${beer.abv.toFixed(1)}% ABV`;
+	const timedChip = card.querySelector(".chip-timed");
+	if (beer.timedPours.length) {
+		timedChip.innerHTML = '<i class="fa-solid fa-clock me-1"></i>';
+		timedChip.append(`Timed pour ${beer.timedPours.map(fmtTime).join(", ")}`);
+		card.classList.add("is-timed");
+	}
 	const desc = card.querySelector(".beer-desc");
 	desc.textContent = beer.description;
 	desc.title = "Show more";
@@ -375,6 +381,112 @@ function applyFilters() {
 	render(list);
 	updateCounts();
 	renderActiveFilterBadges();
+	renderTimed();
+}
+
+// ---- timed pours (Scripts/timed-pours.js) ----
+const POURING_MINUTES = 20; // how long a pour shows as "Pouring now"
+// Always show festival-local time, even on a phone set to another time zone.
+const fmtTime = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: window.TIMED_POUR_FESTIVAL?.timeZone });
+
+function pourStatus(at, now) {
+	const mins = Math.round((at - now) / 60000);
+	if (mins > 0) {
+		if (mins < 60) return { cls: "soon", text: `in ${mins} min` };
+		const h = Math.floor(mins / 60), m = mins % 60;
+		return { cls: "later", text: `in ${h}h${m ? ` ${m}m` : ""}` };
+	}
+	if (-mins < POURING_MINUTES) return { cls: "now", text: "Pouring now" };
+	return { cls: "past", text: "Tapped" };
+}
+
+function timedRow(pour, beer, status, isNext) {
+	const li = document.createElement("li");
+	li.className = `timed-row is-${status.cls}${isNext ? " is-next" : ""}`;
+	li.classList.toggle("is-wish", isWish(beer.id));
+	li.classList.toggle("is-stamped", isStamped(beer.id));
+	li.innerHTML = `
+		<span class="timed-time"></span>
+		<button type="button" class="timed-beer" title="Find this beer"><span class="timed-name"></span><span class="timed-meta"></span></button>
+		<span class="timed-status"></span>
+		<span class="timed-acts">
+			<button type="button" class="timed-act wish" aria-pressed="false"><i class="fa-solid fa-gift"></i></button>
+			<button type="button" class="timed-act stamp" aria-pressed="false"><i class="fa-solid fa-stamp"></i></button>
+		</span>`;
+	li.querySelector(".timed-time").textContent = fmtTime(pour.at);
+	li.querySelector(".timed-name").textContent = beer.name;
+	li.querySelector(".timed-meta").textContent = [beer.brewery, beer.abv != null ? `${beer.abv.toFixed(1)}%` : "", pour.note].filter(Boolean).join(" · ");
+	li.querySelector(".timed-status").textContent = status.text;
+
+	const wish = li.querySelector(".wish"), stamp = li.querySelector(".stamp");
+	wish.setAttribute("aria-pressed", String(isWish(beer.id)));
+	stamp.setAttribute("aria-pressed", String(isStamped(beer.id)));
+	wish.setAttribute("aria-label", `${isWish(beer.id) ? "Remove from" : "Add to"} wishlist: ${beer.name}`);
+	stamp.setAttribute("aria-label", `${isStamped(beer.id) ? "Unstamp" : "Stamp"} ${beer.name}`);
+	wish.addEventListener("click", () => timedAction(beer, "wish"));
+	stamp.addEventListener("click", () => timedAction(beer, "stamp"));
+	li.querySelector(".timed-beer").addEventListener("click", () => {
+		el.q.value = beer.name;
+		setView("all");
+		el.list.scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+	return li;
+}
+
+function timedAction(beer, action) {
+	if (action === "wish") {
+		if (isWish(beer.id)) removeFromWishlist(beer.id);
+		else { addToWishlist(beer.id); notify(`🎁 ${beer.name} added to your wishlist`); }
+	} else {
+		toggle("drank", beer.id);
+		if (isStamped(beer.id)) { delete profile.wishlist[beer.id]; notify(`🍺 ${beer.name} stamped!`); }
+	}
+	saveLocalProfile();
+	queueAutosave();
+	applyFilters();
+}
+
+const alerted = new Set();
+function renderTimed() {
+	const sec = $("timedPours");
+	const inFest = new Map(festivalBeers().map(b => [b.id, b]));
+	const pours = (window.TIMED_POUR_LIST || []).filter(p => inFest.has(p.id));
+	sec.classList.toggle("d-none", pours.length === 0);
+	if (!pours.length) return;
+
+	const now = new Date();
+	const up = $("timedUpcoming"), past = $("timedPast");
+	up.innerHTML = "";
+	past.innerHTML = "";
+	let nextMarked = false, pastCount = 0;
+	for (const pour of pours) {
+		const beer = inFest.get(pour.id);
+		const status = pourStatus(pour.at, now);
+		if (status.cls === "past") {
+			past.prepend(timedRow(pour, beer, status, false));
+			pastCount++;
+			continue;
+		}
+		const isNext = !nextMarked && status.cls !== "now";
+		if (isNext) nextMarked = true;
+		up.appendChild(timedRow(pour, beer, status, isNext));
+
+		// Heads-up while the page is open: a wishlisted pour is about to start.
+		const mins = (pour.at - now) / 60000;
+		const k = `${pour.id}@${pour.at.getTime()}`;
+		if (mins > 0 && mins <= 10 && isWish(beer.id) && !alerted.has(k)) {
+			alerted.add(k);
+			notify(`⏰ ${beer.name} pours at ${fmtTime(pour.at)}. Head to ${beer.brewery}!`);
+		}
+	}
+	if (!up.children.length) {
+		const li = document.createElement("li");
+		li.className = "timed-empty";
+		li.textContent = "That's all the timed pours for today.";
+		up.appendChild(li);
+	}
+	$("timedPastWrap").classList.toggle("d-none", pastCount === 0);
+	$("timedPastCount").textContent = pastCount;
 }
 
 function setView(v) {
@@ -470,6 +582,7 @@ function main() {
 			season: b.season ?? "Unknown",
 			abv: b.abv == null || b.abv === "" ? null : Number(b.abv),
 			tags: Array.isArray(b.tags) ? b.tags : [],
+			timedPours: Array.isArray(b.timedPours) ? b.timedPours.map(t => new Date(t)) : [],
 		};
 		beer._hay = normalize(`${beer.name} ${beer.brewery} ${beer.style} ${beer.description} ${beer.year} ${beer.season} ${beer.abv ?? ""} ${beer.tags.join(" ")}`);
 		return beer;
@@ -478,6 +591,7 @@ function main() {
 	populateFilters();
 	showProfileLabel();
 	applyFilters();
+	setInterval(renderTimed, 30000);
 
 	// Server sync only works on Netlify (functions available). Locally it fails
 	// quietly and the localStorage copy is used.
