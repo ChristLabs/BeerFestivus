@@ -46,19 +46,9 @@ const el = {
 
 	toast: $("toast"),
 	toastText: $("toastText"),
-
-	saveModal: $("saveModal"),
-	saveKey: $("saveKey"),
-	saveModalConfirm: $("saveModalConfirm"),
-
-	syncModal: $("syncModal"),
-	syncKey: $("syncKey"),
-	syncModalConfirm: $("syncModalConfirm"),
 };
 
-const saveModal = new bootstrap.Modal(el.saveModal);
 const helpModal = new bootstrap.Modal($("helpModal"));
-const syncModal = new bootstrap.Modal(el.syncModal);
 const toast = bootstrap.Toast.getOrCreateInstance(el.toast, { delay: 2200 });
 
 function notify(text) {
@@ -73,12 +63,20 @@ const isWish = id => !!profile.wishlist[id];
 const isStamped = id => !!profile.drank[id];
 const isFav = id => !!profile.favorites[id];
 
-function setActiveProfileKey(key) {
-	profileKey = (key || "").trim();
-	if (profileKey) setCookie("beerfest_profileKey", profileKey, 365);
-	else deleteCookie("beerfest_profileKey");
+function showProfileLabel() {
 	el.activeProfileLabel.textContent = profileKey ? profileKey : "Not saved";
+	el.btnSave.querySelector("span").textContent = profileKey ? "Save now" : "Create a profile";
+	el.btnSync.querySelector("span").textContent = profileKey ? "Switch profile" : "Sign in to a profile";
+	el.btnClearProfile.closest("li").hidden = !profileKey;
+	el.btnClearProfile.closest("li").previousElementSibling.hidden = !profileKey;
 }
+
+// store.js calls this after a sign-in, sign-out or server load.
+onProfileChange = r => {
+	showProfileLabel();
+	applyFilters();
+	if (r?.name) notify(r.claimedNow ? (r.existed ? `PIN set. ${r.name} is yours.` : `Welcome, ${r.name}!`) : `Signed in as ${r.name}`);
+};
 
 // ---- tag click -> adds to search ----
 function addTagToSearch(tag) {
@@ -185,7 +183,7 @@ function onAction(beer, card, action) {
 			delete profile.wishlist[beer.id];
 			notify(profileKey
 				? `🍺 ${beer.name} stamped!`
-				: `🍺 ${beer.name} stamped! Save a profile (top right) to show up on the leaderboard.`);
+				: `🍺 ${beer.name} stamped! Create a profile (top right) to show up on the leaderboard.`);
 		}
 	} else if (action === "fav") {
 		toggle("favorites", beer.id);
@@ -409,62 +407,23 @@ function wireEvents() {
 		try { localStorage.setItem("beerfest_seen_help", "1"); } catch { /* private mode */ }
 	});
 
+	const signIn = () => signInFlow().catch(() => notify("Couldn't reach your profile right now. Try again in a moment."));
+
 	el.btnSave.addEventListener("click", async () => {
-		if (!profileKey) {
-			el.saveKey.value = "";
-			saveModal.show();
-			return;
-		}
+		if (!profileKey) return signIn();
 		try {
 			await doSaveWithKey(profileKey);
 			notify(`Saved to ${profileKey}`);
-		} catch {
-			notify("Couldn't save right now. Your picks are still kept on this device.");
+		} catch (err) {
+			if (err.pinRequired) requirePin(err);
+			else notify("Couldn't save right now. Your picks are still kept on this device.");
 		}
 	});
 
-	el.saveModal.addEventListener("shown.bs.modal", () => el.saveKey.focus());
-	el.syncModal.addEventListener("shown.bs.modal", () => el.syncKey.focus());
-	el.saveKey.addEventListener("keydown", e => { if (e.key === "Enter") el.saveModalConfirm.click(); });
-	el.syncKey.addEventListener("keydown", e => { if (e.key === "Enter") el.syncModalConfirm.click(); });
+	el.btnSync.addEventListener("click", signIn);
 
-	el.saveModalConfirm.addEventListener("click", async () => {
-		const key = (el.saveKey.value || "").trim();
-		if (!key) return;
-		try {
-			setActiveProfileKey(key);
-			await doSaveWithKey(key);
-			saveModal.hide();
-			notify(`Saved to ${key}`);
-		} catch {
-			notify("Couldn't save right now. Your picks are still kept on this device.");
-		}
-	});
-
-	el.btnSync.addEventListener("click", () => {
-		el.syncKey.value = profileKey || "";
-		syncModal.show();
-	});
-
-	el.syncModalConfirm.addEventListener("click", async () => {
-		const key = (el.syncKey.value || "").trim();
-		if (!key) return;
-		try {
-			await doSyncWithKey(key);
-			setActiveProfileKey(key);
-			syncModal.hide();
-			applyFilters();
-			notify(`Loaded ${key}`);
-		} catch {
-			notify("Couldn't load that profile.");
-		}
-	});
-
-	el.btnClearProfile.addEventListener("click", () => {
-		setActiveProfileKey("");
-		profile = emptyProfile();
-		saveLocalProfile();
-		applyFilters();
+	el.btnClearProfile.addEventListener("click", async () => {
+		await signOutProfile();
 		notify("Signed out. Starting a fresh passport.");
 	});
 }
@@ -491,7 +450,7 @@ function main() {
 	}).filter(b => b.id);
 
 	populateFilters();
-	setActiveProfileKey(profileKey);
+	showProfileLabel();
 	applyFilters();
 
 	// Server sync only works on Netlify (functions available). Locally it fails
@@ -501,9 +460,8 @@ function main() {
 	try { seenHelp = localStorage.getItem("beerfest_seen_help") === "1"; } catch { /* private mode */ }
 	if (!seenHelp) helpModal.show();
 
-	if (profileKey) {
-		doSyncWithKey(profileKey).then(applyFilters).catch(() => { });
-	}
+	// Existing profiles without a PIN (or a new phone) get the PIN screen here.
+	syncActiveProfile();
 }
 
 main();

@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { canAccess, normName, pinRequired } from "../lib/auth.mjs";
 
 function json(status, body) {
 	return new Response(JSON.stringify(body), {
@@ -36,8 +37,12 @@ export default async (request) => {
 		const key = (url.searchParams.get("key") || "").trim();
 		if (!key) return json(400, { ok: false, error: "Missing key" });
 
+		// Only the PIN holder (signed in on this device) can open a profile.
+		const name = normName(key);
+		if (!(await canAccess(request, name))) return pinRequired(name);
+
 		const store = getStore("beerfest");
-		const blobKey = `profiles/${key.toLowerCase()}.json`;
+		const blobKey = `profiles/${name}.json`;
 
 		// IMPORTANT: strong consistency avoids "saved but not found" right after writes.
 		const data = await store.get(blobKey, {

@@ -42,8 +42,8 @@
 							<i class="fa-solid fa-user"></i><span class="d-none d-sm-inline ms-1">Profile</span>
 						</button>
 						<ul class="dropdown-menu dropdown-menu-end">
-							<li><button class="dropdown-item" id="btnSave"><i class="fa-solid fa-floppy-disk fa-fw me-2"></i>Save to profile</button></li>
-							<li><button class="dropdown-item" id="btnSync"><i class="fa-solid fa-rotate fa-fw me-2"></i>Load a profile</button></li>
+							<li><button class="dropdown-item" id="btnSave"><i class="fa-solid fa-floppy-disk fa-fw me-2"></i><span>Save now</span></button></li>
+							<li><button class="dropdown-item" id="btnSync"><i class="fa-solid fa-right-to-bracket fa-fw me-2"></i><span>Switch profile</span></button></li>
 							<li><hr class="dropdown-divider"></li>
 							<li><button class="dropdown-item text-danger" id="btnClearProfile"><i class="fa-solid fa-right-from-bracket fa-fw me-2"></i>Sign out of profile</button></li>
 						</ul>
@@ -150,54 +150,11 @@
 					</ol>
 					<div class="help-tip">
 						<i class="fa-solid fa-trophy"></i>
-						<div><strong>Save a profile</strong> from the Profile menu to keep your passport across devices and climb the <a href="stats.html">stamp leaderboard</a>.</div>
+						<div><strong>Create a profile</strong> (name + 4-digit PIN) from the Profile menu to keep your passport across devices and climb the <a href="stats.html">stamp leaderboard</a>.</div>
 					</div>
 				</div>
 				<div class="modal-footer border-0 pt-0">
 					<button class="btn btn-festive w-100" data-bs-dismiss="modal">Let's drink!</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Save Modal (only shown if no active profile) -->
-	<div class="modal fade" id="saveModal" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title">Save your passport</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body">
-					<p class="muted mb-2">Pick a profile name. Use the same name on another device to load your wishlist, stamps and favorites.</p>
-					<label class="form-label" for="saveKey">Profile name</label>
-					<input class="form-control" id="saveKey" placeholder="Name" />
-					<div class="form-text">Not case-sensitive.</div>
-				</div>
-				<div class="modal-footer">
-					<button class="btn btn-festive-ghost" data-bs-dismiss="modal">Cancel</button>
-					<button class="btn btn-festive" id="saveModalConfirm">Save</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Sync Modal -->
-	<div class="modal fade" id="syncModal" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title">Load a profile</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body">
-					<p class="muted mb-2">Enter the profile name you saved with.</p>
-					<label class="form-label" for="syncKey">Profile name</label>
-					<input class="form-control" id="syncKey" placeholder="Name" />
-				</div>
-				<div class="modal-footer">
-					<button class="btn btn-festive-ghost" data-bs-dismiss="modal">Cancel</button>
-					<button class="btn btn-festive" id="syncModalConfirm">Load</button>
 				</div>
 			</div>
 		</div>

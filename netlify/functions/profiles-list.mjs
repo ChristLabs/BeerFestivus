@@ -1,5 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import { timingSafeEqual } from "node:crypto";
+import { claimedNames } from "../lib/auth.mjs";
 
 // Admin-only: returns every saved profile.
 // Requires the ADMIN_KEY environment variable (set it in Netlify > Site
@@ -42,12 +43,14 @@ export default async (request) => {
 		}
 
 		const store = getStore("beerfest");
-		const { blobs } = await store.list({ prefix: "profiles/" });
+		const [{ blobs }, claimed] = await Promise.all([store.list({ prefix: "profiles/" }), claimedNames()]);
 
 		const profiles = await Promise.all(blobs.map(async ({ key }) => {
 			const data = await store.get(key, { type: "json", consistency: "strong" }).catch(() => null);
+			const name = key.replace(/^profiles\//, "").replace(/\.json$/, "");
 			return {
-				name: key.replace(/^profiles\//, "").replace(/\.json$/, ""),
+				name,
+				hasPin: claimed.has(name),
 				updatedAt: data?.updatedAt ?? null,
 				wishlist: trueKeys(data?.wishlist),
 				stamped: trueKeys(data?.drank),

@@ -27,6 +27,8 @@
 		.detail h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 .4rem; }
 		.detail ul { padding-left: 1.1rem; margin: 0; font-size: .9rem; }
 		.detail li span { color: var(--muted); }
+		.pill-pin { background: rgba(79, 195, 138, .18); color: #9ff0c6; }
+		.pill-nopin { background: rgba(246, 241, 231, .08); color: var(--muted); }
 		.form-control, .form-select { background-color: rgba(7, 26, 19, .7); border-color: rgba(246, 241, 231, .16); color: var(--snow); border-radius: 999px; }
 	</style>
 </head>
@@ -70,7 +72,7 @@
 				<div class="table-responsive">
 					<table class="table align-middle">
 						<thead>
-							<tr><th>Name</th><th>Last saved</th><th class="text-center">Wishlist</th><th class="text-center">Stamped</th><th class="text-center">Favorites</th></tr>
+							<tr><th>Name</th><th>PIN</th><th>Last saved</th><th class="text-center">Wishlist</th><th class="text-center">Stamped</th><th class="text-center">Favorites</th></tr>
 						</thead>
 						<tbody id="rows"></tbody>
 					</table>
@@ -132,18 +134,56 @@
 			$("rows").innerHTML = shown.map((p, i) => `
 				<tr class="profile-row" data-i="${i}">
 					<td class="fw-semibold">${esc(p.name)}</td>
+					<td>${p.hasPin ? '<span class="pill pill-pin"><i class="fa-solid fa-lock me-1"></i>Set</span>' : '<span class="pill pill-nopin">None yet</span>'}</td>
 					<td class="muted">${fmtDate(p.updatedAt)}</td>
 					<td class="text-center"><span class="pill pill-wish">${p.w.length}</span></td>
 					<td class="text-center"><span class="pill pill-stamp">${p.s.length}</span></td>
 					<td class="text-center"><span class="pill pill-fav">${p.f.length}</span></td>
 				</tr>
-				<tr class="detail d-none" id="d${i}"><td colspan="5"><div class="row g-3 py-2">
+				<tr class="detail d-none" id="d${i}"><td colspan="6"><div class="row g-3 py-2">
 					${[["Wishlist", p.w], ["Stamped", p.s], ["Favorites", p.f]].map(([t, ids]) => `
 						<div class="col-md-4"><h4>${t}</h4>${ids.length ? `<ul>${ids.map(id => `<li>${beerLabel(id)}</li>`).join("")}</ul>` : `<div class="muted small">None</div>`}</div>`).join("")}
+					<div class="col-12 d-flex align-items-center gap-2 flex-wrap">
+						${p.hasPin
+							? `<button class="btn btn-sm btn-festive-ghost act-reset" data-name="${esc(p.name)}" type="button"><i class="fa-solid fa-unlock me-1"></i>Reset PIN</button>
+							   <span class="muted small">Signs them out everywhere. The next person to open <strong>${esc(p.name)}</strong> picks a new PIN. Picks are kept.</span>`
+							: `<span class="muted small">No PIN yet. Whoever opens this name next will set one.</span>`}
+					</div>
 				</div></td></tr>`).join("");
 		}
 
-		$("rows").addEventListener("click", e => {
+		async function resetPin(name) {
+			const res = await fetch("/.netlify/functions/admin-reset-pin", {
+				method: "POST",
+				headers: { "Content-Type": "application/json", "x-admin-key": sessionStorage.getItem(KEY_STORE) || "" },
+				body: JSON.stringify({ name }),
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok || !data.ok) throw new Error(data.error || `Request failed (${res.status})`);
+		}
+
+		$("rows").addEventListener("click", async e => {
+			const btn = e.target.closest(".act-reset");
+			if (btn) {
+				// Two taps: first arms the button, second resets.
+				if (!btn.dataset.armed) {
+					btn.dataset.armed = "1";
+					btn.classList.replace("btn-festive-ghost", "btn-danger");
+					btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-1"></i>Tap again to reset';
+					return;
+				}
+				btn.disabled = true;
+				try {
+					await resetPin(btn.dataset.name);
+					const p = profiles.find(x => x.name === btn.dataset.name);
+					if (p) p.hasPin = false;
+					render();
+				} catch (err) {
+					btn.disabled = false;
+					btn.textContent = `Couldn't reset: ${err.message}`;
+				}
+				return;
+			}
 			const row = e.target.closest(".profile-row");
 			if (row) $(`d${row.dataset.i}`).classList.toggle("d-none");
 		});

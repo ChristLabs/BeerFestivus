@@ -228,4 +228,5 @@ function renumber() {
 // ---- boot ----
 populateFests();
 render();
-if (profileKey) doSyncWithKey(profileKey).then(render).catch(() => { });
+onProfileChange = render;
+syncActiveProfile(); // asks for the PIN if this phone isn't signed in yet

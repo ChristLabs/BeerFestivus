@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { canAccess, normName, pinRequired } from "../lib/auth.mjs";
 
 function json(status, body) {
 	return new Response(JSON.stringify(body), {
@@ -36,6 +37,10 @@ export default async (request) => {
 		const key = (url.searchParams.get("key") || "").trim();
 		if (!key) return json(400, { ok: false, error: "Missing key" });
 
+		// Only the PIN holder (signed in on this device) can change a profile.
+		const name = normName(key);
+		if (!(await canAccess(request, name))) return pinRequired(name);
+
 		const data = await request.json().catch(() => null);
 		if (!data || typeof data !== "object") {
 			return json(400, { ok: false, error: "Invalid JSON body" });
@@ -52,7 +57,7 @@ export default async (request) => {
 		};
 
 		const store = getStore("beerfest");
-		const blobKey = `profiles/${key.toLowerCase()}.json`;
+		const blobKey = `profiles/${name}.json`;
 
 		await store.setJSON(blobKey, payload);
 
