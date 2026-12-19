@@ -164,13 +164,23 @@ export async function claimOrSignIn(name, pin) {
 }
 
 // ---- admin ----
+// Spaces around either key are ignored (an env var pasted with a trailing
+// space or newline otherwise never matches what the admin page sends).
+function sameKey(given, expected) {
+	const a = Buffer.from(String(given ?? "").trim());
+	const b = Buffer.from(String(expected ?? "").trim());
+	return a.length === b.length && a.length > 0 && timingSafeEqual(a, b);
+}
+
 export function adminOk(request) {
-	const expected = process.env.ADMIN_KEY;
+	const expected = (globalThis.Netlify?.env?.get?.("ADMIN_KEY") ?? process.env.ADMIN_KEY ?? "").trim();
 	if (!expected) return { ok: false, res: json(503, { ok: false, error: "Admin is not set up. Add an ADMIN_KEY environment variable in Netlify." }) };
-	const a = Buffer.from(String(request.headers.get("x-admin-key") || ""));
-	const b = Buffer.from(String(expected));
-	if (a.length !== b.length || !timingSafeEqual(a, b)) return { ok: false, res: json(401, { ok: false, error: "Wrong admin key" }) };
-	return { ok: true };
+	const given = request.headers.get("x-admin-key");
+	if (sameKey(given, expected)) return { ok: true };
+	const hint = sameKey(String(given ?? "").toLowerCase(), expected.toLowerCase())
+		? "Wrong admin key (check upper/lower case)"
+		: "Wrong admin key";
+	return { ok: false, res: json(401, { ok: false, error: hint }) };
 }
 
 export async function claimedNames() {

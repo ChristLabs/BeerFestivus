@@ -1,6 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { timingSafeEqual } from "node:crypto";
-import { claimedNames } from "../lib/auth.mjs";
+import { adminOk, claimedNames } from "../lib/auth.mjs";
 
 // Admin-only: returns every saved profile.
 // Requires the ADMIN_KEY environment variable (set it in Netlify > Site
@@ -17,12 +16,6 @@ function json(status, body) {
 	});
 }
 
-function keyMatches(given, expected) {
-	const a = Buffer.from(String(given || ""));
-	const b = Buffer.from(String(expected || ""));
-	return a.length === b.length && timingSafeEqual(a, b);
-}
-
 function trueKeys(obj) {
 	if (!obj || typeof obj !== "object") return [];
 	return Object.entries(obj).filter(([k, v]) => v === true && String(k).trim()).map(([k]) => String(k).trim());
@@ -34,13 +27,8 @@ export default async (request) => {
 			return json(405, { ok: false, error: "Method Not Allowed" });
 		}
 
-		const expected = process.env.ADMIN_KEY;
-		if (!expected) {
-			return json(503, { ok: false, error: "Admin is not set up. Add an ADMIN_KEY environment variable in Netlify." });
-		}
-		if (!keyMatches(request.headers.get("x-admin-key"), expected)) {
-			return json(401, { ok: false, error: "Wrong admin key" });
-		}
+		const gate = adminOk(request);
+		if (!gate.ok) return gate.res;
 
 		const store = getStore("beerfest");
 		const [{ blobs }, claimed] = await Promise.all([store.list({ prefix: "profiles/" }), claimedNames()]);
