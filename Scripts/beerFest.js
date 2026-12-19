@@ -51,6 +51,28 @@ const el = {
 const helpModal = new bootstrap.Modal($("helpModal"));
 const toast = bootstrap.Toast.getOrCreateInstance(el.toast, { delay: 2200 });
 
+const SHARE_URL = "https://beeeeer.netlify.app/";
+
+function setupShare() {
+	const shareModal = new bootstrap.Modal($("shareModal"));
+	$("btnShare").addEventListener("click", () => shareModal.show());
+	$("btnCopyLink").addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(SHARE_URL);
+			notify("Link copied. Paste it anywhere to share.");
+		} catch {
+			notify(SHARE_URL);
+		}
+	});
+	if (navigator.share) {
+		const btn = $("btnNativeShare");
+		btn.classList.remove("d-none");
+		btn.addEventListener("click", () => {
+			navigator.share({ title: "Beer Festivus", text: "Track the beers you try at the fest", url: SHARE_URL }).catch(() => { /* cancelled */ });
+		});
+	}
+}
+
 function notify(text) {
 	el.toastText.textContent = text;
 	toast.show();
@@ -403,6 +425,7 @@ function wireEvents() {
 	});
 
 	$("btnHelp").addEventListener("click", () => helpModal.show());
+	setupShare();
 	$("helpModal").addEventListener("hidden.bs.modal", () => {
 		try { localStorage.setItem("beerfest_seen_help", "1"); } catch { /* private mode */ }
 	});

@@ -33,6 +33,7 @@
 
 				<div class="d-flex gap-2 align-items-center">
 					<button class="btn btn-festive-outline" type="button" id="btnHelp" title="How it works" aria-label="How it works"><i class="fa-solid fa-circle-question"></i></button>
+					<button class="btn btn-festive-outline" type="button" id="btnShare" title="Share this site" aria-label="Share this site"><i class="fa-solid fa-qrcode"></i></button>
 					<a class="btn btn-festive-outline" href="wishlist.html" title="My tasting route"><i class="fa-solid fa-route"></i><span class="d-none d-md-inline ms-1">My route</span></a>
 					<a class="btn btn-festive-outline" href="stats.html" title="Stats and leaderboard"><i class="fa-solid fa-trophy"></i><span class="d-none d-sm-inline ms-1">Stats</span></a>
 					<span class="profile-label" id="activeProfileLabel">No profile</span>
@@ -155,6 +156,27 @@
 				</div>
 				<div class="modal-footer border-0 pt-0">
 					<button class="btn btn-festive w-100" data-bs-dismiss="modal">Let's drink!</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Share the site (QR code) -->
+	<div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-sm">
+			<div class="modal-content help share">
+				<div class="modal-header border-0 pb-0">
+					<h5 class="modal-title" id="shareTitle">Share the passport 🍻</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body text-center">
+					<p class="share-hint">Have a friend scan this with their phone camera.</p>
+					<img class="share-qr" src="Images/share-qr.svg" width="296" height="296" alt="QR code for beeeeer.netlify.app">
+					<div class="share-url">beeeeer.netlify.app</div>
+				</div>
+				<div class="modal-footer border-0 pt-0 flex-nowrap">
+					<button class="btn btn-festive-ghost w-100" type="button" id="btnCopyLink"><i class="fa-solid fa-link me-1"></i>Copy link</button>
+					<button class="btn btn-festive w-100 d-none" type="button" id="btnNativeShare"><i class="fa-solid fa-share-nodes me-1"></i>Share</button>
 				</div>
 			</div>
 		</div>

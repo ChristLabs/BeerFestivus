@@ -661,3 +661,8 @@ main, header, footer { position: relative; z-index: 1; }
 .pin-input { font-size: 1.6rem; letter-spacing: .6em; text-align: center; max-width: 12rem; }
 .pin-error { color: #ffb4ba; font-size: .9rem; min-height: 1.2em; }
 .pin-error:empty { display: none; }
+
+/* Share modal */
+.share-hint { color: var(--snow-dim); font-size: .9rem; margin-bottom: .9rem; }
+.share-qr { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; padding: .5rem; background: #fff; border-radius: 14px; border: 3px solid var(--gold); }
+.share-url { margin-top: .8rem; color: var(--gold); font-weight: 600; letter-spacing: .02em; word-break: break-all; }
