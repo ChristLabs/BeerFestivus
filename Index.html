@@ -32,17 +32,26 @@
 				</a>
 
 				<div class="d-flex gap-2 align-items-center">
-					<button class="btn btn-festive-outline" type="button" id="btnHelp" title="How it works" aria-label="How it works"><i class="fa-solid fa-circle-question"></i></button>
-					<button class="btn btn-festive-outline" type="button" id="btnShare" title="Share this site" aria-label="Share this site"><i class="fa-solid fa-qrcode"></i></button>
-					<a class="btn btn-festive-outline" href="wishlist.html" title="My tasting route"><i class="fa-solid fa-route"></i><span class="d-none d-md-inline ms-1">My route</span></a>
-					<a class="btn btn-festive-outline" href="stats.html" title="Stats and leaderboard"><i class="fa-solid fa-trophy"></i><span class="d-none d-sm-inline ms-1">Stats</span></a>
-					<span class="profile-label" id="activeProfileLabel">No profile</span>
+					<div class="d-none d-md-flex gap-2 align-items-center">
+						<button class="btn btn-festive-outline" type="button" id="btnHelp" title="How it works" aria-label="How it works"><i class="fa-solid fa-circle-question"></i></button>
+						<button class="btn btn-festive-outline" type="button" id="btnShare" title="Share this site" aria-label="Share this site"><i class="fa-solid fa-qrcode"></i></button>
+						<a class="btn btn-festive-outline" href="wishlist.html" title="My tasting route"><i class="fa-solid fa-route"></i><span class="ms-1">My route</span></a>
+						<a class="btn btn-festive-outline" href="stats.html" title="Stats and leaderboard"><i class="fa-solid fa-trophy"></i><span class="ms-1">Stats</span></a>
+					</div>
+					<span class="profile-label d-none d-md-inline" id="activeProfileLabel">No profile</span>
 					<div class="dropdown">
 						<button class="btn btn-festive-outline dropdown-toggle" type="button" data-bs-toggle="dropdown"
-							aria-expanded="false">
-							<i class="fa-solid fa-user"></i><span class="d-none d-sm-inline ms-1">Profile</span>
+							aria-expanded="false" aria-label="Menu">
+							<i class="fa-solid fa-user d-none d-md-inline"></i><span class="d-none d-md-inline ms-1">Profile</span>
+							<i class="fa-solid fa-bars d-md-none"></i>
 						</button>
 						<ul class="dropdown-menu dropdown-menu-end">
+							<li class="d-md-none"><a class="dropdown-item" href="wishlist.html"><i class="fa-solid fa-route fa-fw me-2"></i>My route</a></li>
+							<li class="d-md-none"><a class="dropdown-item" href="stats.html"><i class="fa-solid fa-trophy fa-fw me-2"></i>Stats</a></li>
+							<li class="d-md-none"><button class="dropdown-item" type="button" id="menuShare"><i class="fa-solid fa-qrcode fa-fw me-2"></i>Share this site</button></li>
+							<li class="d-md-none"><button class="dropdown-item" type="button" id="menuHelp"><i class="fa-solid fa-circle-question fa-fw me-2"></i>How it works</button></li>
+							<li class="d-md-none"><hr class="dropdown-divider"></li>
+							<li class="d-md-none"><span class="dropdown-header" id="menuProfileLabel">No profile</span></li>
 							<li><button class="dropdown-item" id="btnSave"><i class="fa-solid fa-floppy-disk fa-fw me-2"></i><span>Save now</span></button></li>
 							<li><button class="dropdown-item" id="btnSync"><i class="fa-solid fa-right-to-bracket fa-fw me-2"></i><span>Switch profile</span></button></li>
 							<li><hr class="dropdown-divider"></li>

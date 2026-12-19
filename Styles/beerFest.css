@@ -73,6 +73,7 @@ body::before {
 	to { transform: translateY(220px); }
 }
 main, header, footer { position: relative; z-index: 1; }
+header.hero { z-index: 10; }
 
 /* ---------- header ---------- */
 .hero {
@@ -202,6 +203,7 @@ main, header, footer { position: relative; z-index: 1; }
 	--bs-dropdown-link-hover-bg: rgba(232, 184, 74, .12);
 	--bs-dropdown-link-color: var(--snow);
 	--bs-dropdown-link-hover-color: var(--snow);
+	--bs-dropdown-header-color: var(--gold);
 }
 
 /* ---------- toolbar ---------- */

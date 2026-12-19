@@ -56,6 +56,7 @@ const SHARE_URL = "https://beeeeer.netlify.app/";
 function setupShare() {
 	const shareModal = new bootstrap.Modal($("shareModal"));
 	$("btnShare").addEventListener("click", () => shareModal.show());
+	$("menuShare").addEventListener("click", () => shareModal.show());
 	$("btnCopyLink").addEventListener("click", async () => {
 		try {
 			await navigator.clipboard.writeText(SHARE_URL);
@@ -87,6 +88,7 @@ const isFav = id => !!profile.favorites[id];
 
 function showProfileLabel() {
 	el.activeProfileLabel.textContent = profileKey ? profileKey : "Not saved";
+	$("menuProfileLabel").textContent = profileKey ? `Profile: ${profileKey}` : "Profile: not saved";
 	el.btnSave.querySelector("span").textContent = profileKey ? "Save now" : "Create a profile";
 	el.btnSync.querySelector("span").textContent = profileKey ? "Switch profile" : "Sign in to a profile";
 	el.btnClearProfile.closest("li").hidden = !profileKey;
@@ -425,6 +427,7 @@ function wireEvents() {
 	});
 
 	$("btnHelp").addEventListener("click", () => helpModal.show());
+	$("menuHelp").addEventListener("click", () => helpModal.show());
 	setupShare();
 	$("helpModal").addEventListener("hidden.bs.modal", () => {
 		try { localStorage.setItem("beerfest_seen_help", "1"); } catch { /* private mode */ }
