@@ -57,28 +57,44 @@ function beerMeta(b) {
 	return [timed.length ? `⏰ Timed pour ${timed.join(", ")}` : "", b.brewery, b.style, b.abv != null ? `${Number(b.abv).toFixed(1)}%` : ""].filter(Boolean).join(" · ");
 }
 
+// Tap a beer to show its description under it.
+const openDesc = new Set();
+function textHtml(b, esc) {
+	const desc = (b.description || "").trim();
+	const open = openDesc.has(b.id);
+	const meta = `<span class="route-name">${esc(b.name)}</span><span class="route-meta">${esc(beerMeta(b))}</span>`;
+	if (!desc) return `<span class="route-text">${meta}</span>`;
+	return `<button type="button" class="route-text has-desc" data-act="desc" aria-expanded="${open}" title="${open ? "Hide" : "Show"} description">${meta}<span class="route-more"><i class="fa-solid fa-chevron-down"></i>${open ? "Hide" : "Description"}</span></button>`;
+}
+function descHtml(b, esc) {
+	const desc = (b.description || "").trim();
+	return desc && openDesc.has(b.id) ? `<p class="route-desc">${esc(desc)}</p>` : "";
+}
+
 function itemHtml(b, i, done) {
 	const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 	if (done) {
 		return `<li class="route-item is-done" data-id="${esc(b.id)}">
 			<span class="route-num"><i class="fa-solid fa-check"></i></span>
-			<span class="route-text"><span class="route-name">${esc(b.name)}</span><span class="route-meta">${esc(beerMeta(b))}</span></span>
+			${textHtml(b, esc)}
 			<span class="route-actions">
 				${profile.favorites[b.id] ? '<span class="route-fav" title="Favorite"><i class="fa-solid fa-star"></i></span>' : ""}
 				<button type="button" class="route-btn" data-act="undo" title="Undo stamp" aria-label="Undo stamp for ${esc(b.name)}"><i class="fa-solid fa-rotate-left"></i></button>
 			</span>
+			${descHtml(b, esc)}
 		</li>`;
 	}
 	return `<li class="route-item" data-id="${esc(b.id)}">
 		<span class="route-handle" title="Drag to reorder" aria-hidden="true"><i class="fa-solid fa-grip-vertical"></i></span>
 		<span class="route-num">${i + 1}</span>
-		<span class="route-text"><span class="route-name">${esc(b.name)}</span><span class="route-meta">${esc(beerMeta(b))}</span></span>
+		${textHtml(b, esc)}
 		<span class="route-actions">
 			<button type="button" class="route-btn" data-act="up" aria-label="Move ${esc(b.name)} up"><i class="fa-solid fa-chevron-up"></i></button>
 			<button type="button" class="route-btn" data-act="down" aria-label="Move ${esc(b.name)} down"><i class="fa-solid fa-chevron-down"></i></button>
 			<button type="button" class="route-btn stamp" data-act="stamp" aria-label="Stamp ${esc(b.name)}"><i class="fa-solid fa-stamp"></i></button>
 			<button type="button" class="route-btn" data-act="remove" aria-label="Remove ${esc(b.name)} from wishlist"><i class="fa-solid fa-xmark"></i></button>
 		</span>
+		${descHtml(b, esc)}
 	</li>`;
 }
 
@@ -107,6 +123,7 @@ function render() {
 	if (next) {
 		$("nextName").textContent = next.name;
 		$("nextMeta").textContent = beerMeta(next);
+		$("nextDesc").textContent = (next.description || "").trim();
 	}
 
 	$("doneCount").textContent = done.length;
@@ -132,6 +149,11 @@ function act(id, action) {
 	if (action === "up" && i > 0) { [active[i - 1], active[i]] = [active[i], active[i - 1]]; setActiveOrder(active); render(); focusBtn(id, "up"); }
 	else if (action === "down" && i >= 0 && i < active.length - 1) { [active[i + 1], active[i]] = [active[i], active[i + 1]]; setActiveOrder(active); render(); focusBtn(id, "down"); }
 	else if (action === "stamp") stamp(id);
+	else if (action === "desc") {
+		if (openDesc.has(id)) openDesc.delete(id); else openDesc.add(id);
+		render();
+		($("route").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="desc"]`) || $("done").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="desc"]`))?.focus();
+	}
 	else if (action === "remove") { removeFromWishlist(id); persist(); render(); notify("Removed from your wishlist"); }
 	else if (action === "undo") {
 		delete profile.drank[id];

@@ -671,6 +671,31 @@ header.hero { z-index: 10; }
 .next-label { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .next-name { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 1.6rem; line-height: 1.15; margin-top: .3rem; }
 .next-meta { color: var(--snow-dim); margin-top: .25rem; }
+.next-desc { color: var(--snow-dim); font-size: .92rem; line-height: 1.5; margin: .6rem 0 0; }
+.next-desc:empty { display: none; }
+.route-item { flex-wrap: wrap; }
+button.route-text {
+	all: unset;
+	flex: 1 1 0;
+	min-width: 0;
+	cursor: pointer;
+}
+button.route-text:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.route-more { display: inline-flex; align-items: center; gap: .3rem; margin-top: .15rem; color: var(--gold); font-size: .75rem; font-weight: 600; }
+.route-more i { font-size: .65rem; transition: transform .15s; }
+.route-text[aria-expanded="true"] .route-more i { transform: rotate(180deg); }
+.route-desc {
+	flex: 1 0 100%;
+	margin: .1rem 0 0;
+	padding: .6rem .7rem;
+	border-radius: 10px;
+	background: rgba(7, 26, 19, .55);
+	color: var(--snow-dim);
+	font-size: .88rem;
+	line-height: 1.5;
+	white-space: pre-line;
+	user-select: text;
+}
 
 .route { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .route-item {
