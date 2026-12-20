@@ -78,7 +78,7 @@ function itemHtml(b, i, done, count = 0) {
 			<span class="route-num"><i class="fa-solid fa-check"></i></span>
 			${textHtml(b, esc)}
 			<span class="route-actions">
-				${profile.favorites[b.id] ? '<span class="route-fav" title="Favorite"><i class="fa-solid fa-star"></i></span>' : ""}
+				<button type="button" class="route-btn fav" data-act="fav" aria-pressed="${!!profile.favorites[b.id]}" title="${profile.favorites[b.id] ? "Remove favorite" : "Favorite"}" aria-label="${profile.favorites[b.id] ? "Remove favorite" : "Favorite"}: ${esc(b.name)}"><i class="fa-${profile.favorites[b.id] ? "solid" : "regular"} fa-star"></i></button>
 				<button type="button" class="route-btn" data-act="undo" title="Undo stamp" aria-label="Undo stamp for ${esc(b.name)}"><i class="fa-solid fa-rotate-left"></i></button>
 			</span>
 			${descHtml(b, esc)}
@@ -171,6 +171,14 @@ function act(id, action) {
 		($("route").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="desc"]`) || $("done").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="desc"]`))?.focus();
 	}
 	else if (action === "remove") { removeFromWishlist(id); persist(); render(); notify("Removed from your wishlist"); }
+	else if (action === "fav") {
+		const name = beerById.get(id)?.name ?? "Beer";
+		if (profile.favorites[id]) delete profile.favorites[id];
+		else { profile.favorites[id] = true; notify(`⭐ ${name} is a favorite`); }
+		persist();
+		render();
+		$("done").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="fav"]`)?.focus();
+	}
 	else if (action === "undo") {
 		delete profile.drank[id];
 		profile.wishlist[id] = true;

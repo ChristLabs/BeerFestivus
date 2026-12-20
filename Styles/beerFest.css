@@ -684,6 +684,8 @@ button.route-text:focus-visible { outline: 2px solid var(--gold); outline-offset
 .route-more { display: inline-flex; align-items: center; gap: .3rem; margin-top: .15rem; color: var(--gold); font-size: .75rem; font-weight: 600; }
 .route-more i { font-size: .65rem; transition: transform .15s; }
 .route-text[aria-expanded="true"] .route-more i { transform: rotate(180deg); }
+.route-btn.fav[aria-pressed="true"] { color: var(--gold); border-color: rgba(232, 184, 74, .55); background: var(--gold-soft); }
+.route.done .route-item:has(.fav[aria-pressed="true"]) { opacity: 1; }
 .route-pos { flex: 0 0 auto; }
 button.route-num { border: 1px dashed rgba(246, 241, 231, .28); cursor: pointer; padding: 0; }
 button.route-num:hover, button.route-num[aria-expanded="true"] { border-color: var(--gold); color: var(--snow); }
