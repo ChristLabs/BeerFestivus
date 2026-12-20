@@ -1334,7 +1334,7 @@ window.BEERS = [
     {
       "id": "anacortes-brewery_winter-2026_empress",
       "brewery": "Anacortes Brewery",
-      "name": "Empress",
+      "name": "Locomotive Breath",
       "abv": 9.8,
       "style": "Imperial Stout",
       "abvStyleRaw": "9.8% Imperial Sout",
