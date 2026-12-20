@@ -84,10 +84,11 @@
 		};
 
 		// ---- people awards ----
-		const awards = [];
+		const awards = [], awarded = new Set();
 		const add = (emoji, title, res, detail) => {
 			if (!res) return;
 			awards.push({ emoji, title, who: names(res.who.map(p => p.name)), detail: detail(res.value, res.who[0]) });
+			(res.who.length <= 2 ? res.who : res.who.slice(0, 1)).forEach(p => awarded.add(p)); // only names that show
 		};
 		add("🏆", "Festivus Champion", best(people, p => p.s.length), v => `${plural(v, "beer")} stamped`);
 		const heavy = best(people, p => p.avgAbv);
@@ -104,6 +105,30 @@
 		const critic = best(people.filter(p => p.s.length >= 5), p => p.f.length / p.s.length, { lowest: true });
 		if (critic && critic.value < 0.2) add("🧐", "Tough Critic", critic, (v, p) => `${plural(p.f.length, "favorite")} from ${p.s.length} beers`);
 		add("📝", "Unfinished Business", best(people, p => p.w.length, { min: 1 }), v => `${v} still on the wishlist`);
+
+		// Everyone gets at least one award: give each person still empty-handed
+		// their most distinctive personal stat, avoiding titles already used.
+		const used = new Set(awards.map(x => x.title));
+		const top = obj => Object.entries(obj).sort((x, y) => y[1] - x[1])[0] || [null, 0];
+		for (const p of people.filter(p => !awarded.has(p))) {
+			const byBrewery = {};
+			p.s.forEach(b => (byBrewery[b.brewery] = (byBrewery[b.brewery] || 0) + 1));
+			const [brew, brewN] = top(byBrewery);
+			const [fam, famN] = top(Object.fromEntries(Object.entries(p.fam).filter(([f]) => f !== "Other")));
+			const shared = p.s.length - p.solo;
+			const options = [
+				brewN >= 3 && ["🤝", "Brewery Loyalist", `${brewN} beers from ${brew}`],
+				famN >= 3 && famN / p.s.length >= 0.3 && ["🎯", `${fam} Specialist`, `${famN} of their ${p.s.length} beers`],
+				p.f.length && ["💛", "Signature Pour", `loved ${p.f[0].name}`],
+				shared >= 3 && ["👯", "Social Sipper", `${shared} beers shared with the crew`],
+				p.strongest && ["🔥", "Personal Best", `${p.strongest.name} at ${p.strongest.abv}%`],
+				["🍺", "Showed Up & Delivered", `${plural(p.s.length, "beer")} stamped`],
+			].filter(Boolean);
+			const [emoji, title, detail] = options.find(o => !used.has(o[1])) || options[0];
+			used.add(title);
+			awards.push({ emoji, title, who: p.name, detail });
+			awarded.add(p);
+		}
 
 		// ---- beer awards ----
 		const label = x => `${x.b.name} by ${x.b.brewery}`;
