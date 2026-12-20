@@ -71,7 +71,7 @@ function descHtml(b, esc) {
 	return desc && openDesc.has(b.id) ? `<p class="route-desc">${esc(desc)}</p>` : "";
 }
 
-function itemHtml(b, i, done) {
+function itemHtml(b, i, done, count = 0) {
 	const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 	if (done) {
 		return `<li class="route-item is-done" data-id="${esc(b.id)}">
@@ -86,7 +86,21 @@ function itemHtml(b, i, done) {
 	}
 	return `<li class="route-item" data-id="${esc(b.id)}">
 		<span class="route-handle" title="Drag to reorder" aria-hidden="true"><i class="fa-solid fa-grip-vertical"></i></span>
-		<span class="route-num">${i + 1}</span>
+		<div class="dropdown route-pos">
+			<button type="button" class="route-num" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="Move to a spot" aria-label="Move ${esc(b.name)}, now number ${i + 1}">${i + 1}</button>
+			<div class="dropdown-menu route-menu">
+				<form class="route-move" data-id="${esc(b.id)}">
+					<label class="route-move-label" for="mv-${i}">Move to spot</label>
+					<div class="d-flex gap-2">
+						<input class="form-control form-control-sm" id="mv-${i}" type="number" inputmode="numeric" min="1" max="${count}" value="${i + 1}" aria-label="New spot, 1 to ${count}">
+						<button type="submit" class="btn btn-sm btn-festive">Move</button>
+					</div>
+				</form>
+				<hr class="dropdown-divider">
+				<button type="button" class="dropdown-item" data-act="top"><i class="fa-solid fa-angles-up fa-fw me-2"></i>Send to top</button>
+				<button type="button" class="dropdown-item" data-act="bottom"><i class="fa-solid fa-angles-down fa-fw me-2"></i>Send to bottom</button>
+			</div>
+		</div>
 		${textHtml(b, esc)}
 		<span class="route-actions">
 			<button type="button" class="route-btn" data-act="up" aria-label="Move ${esc(b.name)} up"><i class="fa-solid fa-chevron-up"></i></button>
@@ -103,7 +117,7 @@ function render() {
 	const done = doneIds();
 	const total = active.length + done.length;
 
-	$("route").innerHTML = active.map((id, i) => itemHtml(beerById.get(id), i, false)).join("");
+	$("route").innerHTML = active.map((id, i) => itemHtml(beerById.get(id), i, false, active.length)).join("");
 	$("done").innerHTML = done.map((id, i) => itemHtml(beerById.get(id), i, true)).join("");
 	$("doneWrap").classList.toggle("d-none", done.length === 0);
 	$("hint").classList.toggle("d-none", active.length < 2);
@@ -148,6 +162,8 @@ function act(id, action) {
 	const i = active.indexOf(id);
 	if (action === "up" && i > 0) { [active[i - 1], active[i]] = [active[i], active[i - 1]]; setActiveOrder(active); render(); focusBtn(id, "up"); }
 	else if (action === "down" && i >= 0 && i < active.length - 1) { [active[i + 1], active[i]] = [active[i], active[i + 1]]; setActiveOrder(active); render(); focusBtn(id, "down"); }
+	else if (action === "top") moveTo(id, 1);
+	else if (action === "bottom") moveTo(id, active.length);
 	else if (action === "stamp") stamp(id);
 	else if (action === "desc") {
 		if (openDesc.has(id)) openDesc.delete(id); else openDesc.add(id);
@@ -162,6 +178,29 @@ function act(id, action) {
 		render();
 	}
 }
+// Move a beer to spot `pos` (1-based) on the route.
+function moveTo(id, pos) {
+	const active = activeIds().filter(x => x !== id);
+	const to = Math.min(Math.max(1, Math.round(pos) || 1), active.length + 1);
+	active.splice(to - 1, 0, id);
+	setActiveOrder(active);
+	render();
+	notify(`${beerById.get(id)?.name ?? "Beer"} moved to #${to}`);
+	$("route").querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+$("route").addEventListener("submit", e => {
+	const form = e.target.closest(".route-move");
+	if (!form) return;
+	e.preventDefault();
+	moveTo(form.dataset.id, Number(form.querySelector("input").value));
+});
+$("route").addEventListener("shown.bs.dropdown", e => {
+	const input = e.target.closest(".route-pos")?.querySelector("input");
+	input?.focus();
+	input?.select();
+});
+
 function focusBtn(id, action) {
 	$("route").querySelector(`[data-id="${CSS.escape(id)}"] [data-act="${action}"]`)?.focus();
 }
